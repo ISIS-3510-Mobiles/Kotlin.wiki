@@ -1,34 +1,34 @@
 # 1. Chosen APP
 
-Core Functionalities
+Core Functionalities:
 
 - 
 
-Revenue Model
+Revenue Model:
 
 
 Downloads:
 
 
-Interesting Aspects
+Interesting Aspects:
 
 
 
-# 2. Repo Description
+# 2. Repo Description:
 
 Programming Languages:
 
 - 
 
 
-### Commits
+### Commits:
 
 
 
-### Activity
+### Activity:
 
 
-### Lines Of Code
+### Lines Of Code:
 
 
 
