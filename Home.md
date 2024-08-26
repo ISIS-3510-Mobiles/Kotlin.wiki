@@ -26,7 +26,7 @@ Programming Languages:
 
 
 ### Activity
-![image](https://github.com/user-attachments/assets/6288a758-d8cc-4995-aa7d-e9dae6ffcea3)
+
 
 ### Lines Of Code
 
