@@ -4,7 +4,8 @@ Gracias por la aclaración. Aquí tienes la descripción de la app "Noice" adapt
 
 ## 1. Chosen APP NOICE: [https://github.com/trynoice/android-app](https://github.com/trynoice/android-app)
 
-Core Functionalities
+Core Functionalities:
+
 Background Noise Generation: The app allows users to create customized ambient sound environments by selecting and mixing different noises like rain, wind, or coffee shop sounds to help with concentration, relaxation, sleep, or masking tinnitus.
 
 User Sound Customization: Users can adjust volume levels for each sound element and save their custom mixes for future use. This functionality enhances personalization, making it suitable for diverse user needs such as focus, relaxation, or calming infants.
