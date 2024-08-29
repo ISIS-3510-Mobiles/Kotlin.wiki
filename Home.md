@@ -54,7 +54,8 @@ User-Centric Design Philosophy: The app's design and functionality cater to a wi
 
 ---
 
-## 3. BQ
+## 3. Business Questions
+
 ### Business Questions Type 2
 BQ Type 2 Example 1: How often do users engage with the alarm clock feature?
 Data Source: User activity logs stored in the app’s backend database or analytics tool.
@@ -62,7 +63,8 @@ Display in the App: This information is not directly displayed in the mobile app
 BQ Type 2 Example 2: What sound combinations are most frequently used by users?
 Data Source: Aggregated user data collected anonymously from the app, tracking the combinations of sounds selected by users and the frequency of each combination.
 Display in the App: This information is not displayed to users but could help developers understand user preferences, enabling them to enhance the app by adding more popular sound options or combinations.
-###. Business Questions Type 4/5 
+
+### Business Questions Type 4/5 
 BQ4 Example: How does offering a premium version with extra features impact user retention and conversion rates?
 Data Source: Internal metrics such as user retention rates, premium subscription rates, churn rates, and conversion rates from free to premium users.
 Benefit to the Business: Understanding this metric can help Noice optimize its free and premium features to increase user retention and conversion rates. For example, if a significant number of users convert to premium for offline playback or high-quality audio, the app could highlight these features more prominently to attract more premium subscribers. Additionally, this insight can help in adjusting the pricing or bundling of premium features to maximize revenue.
