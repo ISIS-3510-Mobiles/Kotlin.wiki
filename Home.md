@@ -6,30 +6,30 @@ Gracias por la aclaración. Aquí tienes la descripción de la app "Noice" adapt
 
 ### Core Functionalities:
 
-Background Noise Generation: The app allows users to create customized ambient sound environments by selecting and mixing different noises like rain, wind, or coffee shop sounds to help with concentration, relaxation, sleep.
+- Background Noise Generation: The app allows users to create customized ambient sound environments by selecting and mixing different noises like rain, wind, or coffee shop sounds to help with concentration, relaxation, sleep.
 
-User Sound Customization: Users can adjust volume levels for each sound element and save their custom mixes for future use. This functionality enhances personalization, making it suitable for diverse user needs such as focus, relaxation, or calming infants.
+- User Sound Customization: Users can adjust volume levels for each sound element and save their custom mixes for future use. This functionality enhances personalization, making it suitable for diverse user needs such as focus, relaxation, or calming infants.
 
-Sleep and Relaxation Aid: The app has a dedicated mode for sleep, designed to help users fall asleep faster and stay asleep longer by providing calming sounds that mask distracting noises.
+- Sleep and Relaxation Aid: The app has a dedicated mode for sleep, designed to help users fall asleep faster and stay asleep longer by providing calming sounds that mask distracting noises.
 
-Multiple Accessibility Features: The app supports Chromecast for audio casting (with exceptions for certain versions) and offers compatibility with various platforms, including direct APK downloads from GitHub, Google Play, and F-Droid.
+- Multiple Accessibility Features: The app supports Chromecast for audio casting (with exceptions for certain versions) and offers compatibility with various platforms, including direct APK downloads from GitHub, Google Play, and F-Droid.
 
 ### Revenue Model:
-The revenue model appears to be a freemium model. The app is free to download and use, offering several basic features at no cost. Users can upgrade to a premium version that unlocks additional features like more sound clips, offline playback, ultra-high-quality audio, and unlimited alarms. The app does not display ads, indicating its revenue depends primarily on these premium subscriptions.
+- The revenue model appears to be a freemium model. The app is free to download and use, offering several basic features at no cost. Users can upgrade to a premium version that unlocks additional features like more sound clips, offline playback, ultra-high-quality audio, and unlimited alarms. The app does not display ads, indicating its revenue depends primarily on these premium subscriptions.
 
 ### Downloads:
 - The app currently has over 100,000 downloads on the Google Play Store.
 
-Interesting Aspects:
-Open-Source and Community-Driven: Licensed under GPL-3.0, "Noice" is open-source, inviting developers worldwide to contribute. With over 2,411 commits and 145 contributors, the repository shows an active community.
+### Interesting Aspects:
+- Open-Source and Community-Driven: Licensed under GPL-3.0, "Noice" is open-source, inviting developers worldwide to contribute. With over 2,411 commits and 145 contributors, the repository shows an active community.
 
-Tech Stack and Development Practices: The repository is primarily built in Kotlin (99.5%), showcasing a commitment to modern Android development standards.
+- Tech Stack and Development Practices: The repository is primarily built in Kotlin (99.5%), showcasing a commitment to modern Android development standards.
 
-Regular Updates and Maintenance: The repository shows frequent updates, with recent activities focused on improving UI tests, enhancing translations, and updating build configurations. This reflects a commitment to maintaining high standards and ensuring the app remains functional and up-to-date.
+- Regular Updates and Maintenance: The repository shows frequent updates, with recent activities focused on improving UI tests, enhancing translations, and updating build configurations. This reflects a commitment to maintaining high standards and ensuring the app remains functional and up-to-date.
 
-Comprehensive Documentation: Detailed documentation is available, providing guidelines for contributing, reporting issues, and building the app locally, which encourages community engagement.
+- Comprehensive Documentation: Detailed documentation is available, providing guidelines for contributing, reporting issues, and building the app locally, which encourages community engagement.
 
-User-Centric Design Philosophy: The app's design and functionality cater to a wide range of use cases — from productivity and relaxation to sleep aids and noise masking. This shows a focus on improving the user experience through thoughtful feature development.
+- User-Centric Design Philosophy: The app's design and functionality cater to a wide range of use cases — from productivity and relaxation to sleep aids and noise masking. This shows a focus on improving the user experience through thoughtful feature development.
 
 
 ---
