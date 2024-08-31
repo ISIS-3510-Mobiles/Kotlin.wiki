@@ -2,7 +2,7 @@
 ### Members:
 - Andres Fernando Galvis
 - Felipe Rueda
--Line Ojeda
+- Lina Ojeda
 
 ## 1. Chosen APP NOICE: [https://github.com/trynoice/android-app](https://github.com/trynoice/android-app)
 
@@ -20,6 +20,20 @@ It also integrates with other music players, allowing simultaneous playback.
 
 Some of the functionalities we were able to observe firsthand are as follows:
 
+![image](https://github.com/user-attachments/assets/d28e9f3f-52dd-4bc8-9b07-fa6f206f3e23)
+![image](https://github.com/user-attachments/assets/427b8179-1355-4c08-a2bb-b6dd546915f0)
+
+The images showcase the sound library feature of the Noice app, which allows users to create personalized ambient soundscapes by mixing various sounds. In the library, we can see a selection of sound options under the "Vida" (Life) category, such as "Andando na Neve" (Walking in the Snow), "Batimento Cardíaco" (Heartbeat), "Conversas Tranquilas" (Calm Conversations), "Gaivotas" (Seagulls), and "Gato Ronronando" (Purring Cat). Each sound has controls for playing, pausing, downloading, and adjusting the volume, providing users with a high degree of customization.
+
+The screenshots demonstrate the app's capability to mix multiple sounds simultaneously. In this case, we had chosen to play both "Andando na Neve" and "Gaivotas" at different volume levels (100% and 24%, respectively). This feature allows users to combine different sound elements to create a unique and personalized auditory environment tailored to their preferences, such as calming sounds for relaxation or concentration, or background noise to help with sleep.
+
+The interface is intuitive, with clearly marked icons for each action (information, download, play, and volume control), and a favorite star icon to quickly access preferred sounds. The ability to play multiple sounds at once and control their individual volumes offers flexibility, enabling users to craft a soundscape that best suits their mood or activity, enhancing the overall user experience and meeting various needs like relaxation, focus, or masking external noise.
+
+Timer feature:
+![image](https://github.com/user-attachments/assets/4862b7a5-8cb9-4516-96ec-e5cae1ad471e)
+
+The timer is currently set to 4 minutes and 51 seconds remaining, indicating how much time is left before the app will automatically turn off the sound playback. This countdown helps users keep track of the time left for their ambient sound session. The user is provided with multiple buttons to add time increments to the current timer. Options available include adding +1 minute, +5 minutes, +30 minutes, +1 hour, +4 hours, or +8 hours. This flexibility allows users to easily extend their sound experience without needing to reset the timer from scratch. Ideal for when the user wants to have a relaxing mix of sounds for sleeping but does not want it to be playing all night long.
+
 ### Revenue Model:
 Noice follows a freemium model with both free and premium offerings:
 
@@ -29,6 +43,25 @@ Noice follows a freemium model with both free and premium offerings:
 
 ### Downloads:
 - As of now, Noice has over 100,000 downloads on the Google Play Store. This indicates a moderate user base, showing that the app has a niche audience but is growing in popularity.
+
+![WhatsApp Image 2024-08-31 at 10 33 34 AM](https://github.com/user-attachments/assets/b4cdc481-2c17-4906-90e4-bd20b652e73b)
+
+
+Currently, the application is available on 2 platforms or can be used in 2 different ways:
+1. Play Store: It is the main channel for obtaining the application.
+2. F-Droid: It is software for Android devices, similar to Google Play, but it stores open-source 
+applications
+
+![Captura de pantalla 2024-08-31 103550](https://github.com/user-attachments/assets/e7262a52-0092-4601-b18a-80fd455767b9)
+
+Translation:
+The Noice app has a translation project that currently includes 412 translatable strings. These are text elements within the app, such as menu items, notifications, and user instructions, which need to be translated to make the app accessible in different languages.
+The project is being translated into 40 different languages, making it available to a wider global audience.
+As of now, the translation project is 59.7% complete, indicating that more than half of the content is available in these target languages, but there is still work to be done to achieve full localization.
+
+![image](https://github.com/user-attachments/assets/7058f8b5-aa2c-4427-8c12-bd2cb3a335ef)
+![image](https://github.com/user-attachments/assets/48ebed07-04fe-4e6a-80b5-4c1a3cae7a50)
+
 
 ### Interesting Aspects:
 - Open Source Nature:One of the most compelling aspects of Noice is that it is an open-source app. This transparency can attract privacy-conscious users and developers who may want to contribute to its development or customize it further for personal use.
@@ -45,6 +78,10 @@ Noice follows a freemium model with both free and premium offerings:
 ---
 
 ## 2. Repo Description:
+### Number of collaborators: 159
+### Number of tags: 72, These corespond to app versions.
+### Number of open issues: 14
+### Number of closed issues: 147
 
 ### Programming Languages:
 ![image](https://github.com/user-attachments/assets/69182560-1280-4ccb-8827-aef073b9163f)
@@ -81,6 +118,20 @@ Important Components:
 Dependency Management: There is active usage of Dependabot for updating various dependencies, such as Gradle and Bundler. This indicates good maintenance practices for ensuring the app is secure and up-to-date.
 Sound Library: The repository includes a rich sound library divided into categories (Life, Weather, Places, Travel, Things, Raw Noise) with specific sounds like birds, rain, and white noise.
 App Permissions: The app requests several permissions to function properly, such as network access, running at startup, and preventing the device from sleeping. These are essential for features like continuous playback, alarms, and dynamic sound downloading.
+
+Issues:
+The issues are categorized into several types, such as:
+Bugs: Problems or defects in the app's functionality that need fixing (e.g., "Design issue: The background images in the library have a vibrant, confusing, saturated green background color").
+Enhancements: Feature requests or improvements to the app (e.g., "Ability to set alarm duration," "Add editing for presets").
+Always-fresh Enhancements: Enhancements that are considered a priority or recurring, ensuring the app remains up-to-date and user-friendly (e.g., "Sleep cycle aware alarms," "Add quick mixer view").
+
+Issues are labeled with tags such as bug, enhancement, and always-fresh, helping maintainers and contributors prioritize their work.
+
+Pull Requests:
+The Noice app repository shows a strong focus on maintaining and improving its codebase through active management of pull requests. With 23 open pull requests and over 1,000 closed, the project demonstrates a consistent and systematic approach to development. Most of these pull requests are related to dependency updates, as indicated by the "chore(deps)" prefix, which shows that the team prioritizes keeping libraries and tools up to date. These updates are primarily managed by Dependabot, an automated tool that creates pull requests for new versions of dependencies. This automated approach reduces manual effort and ensures the app remains secure, stable, and compatible with the latest tools and frameworks. However, to prevent potential issues and maintain code quality, it's crucial that these pull requests are regularly reviewed, tested, and merged by the development team.
+
+Actions:
+The Noice app utilizes GitHub Actions extensively to automate key aspects of its development workflow, such as translation updates, dependency management, and release preparation. The repository has executed 143 workflow runs, demonstrating an active and well-structured approach to continuous integration (CI) and continuous deployment (CD). Workflows like "Translations update from Hosted Weblate" show that the team is committed to maintaining a localized app experience, although several failures in these workflows suggest there may be issues that require attention. Meanwhile, workflows for tasks such as "Bump Gradle, AGP, and deps" and "prepare release" have been successfully executed, indicating robust processes for managing dependencies and preparing new releases. To ensure smooth operations, the team should focus on addressing the recurring failures in translation updates and continuously monitor the success rates of these automated workflows to maintain high code quality and efficiency.
 
 ---
 
