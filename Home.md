@@ -1,4 +1,8 @@
 ---
+### Members:
+- Andres Fernando Galvis
+- Felipe Rueda
+-Line Ojeda
 
 ## 1. Chosen APP NOICE: [https://github.com/trynoice/android-app](https://github.com/trynoice/android-app)
 
