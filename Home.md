@@ -1,5 +1,3 @@
-Gracias por la aclaración. Aquí tienes la descripción de la app "Noice" adaptada para la wiki del repositorio en GitHub:
-
 ---
 
 ## 1. Chosen APP NOICE: [https://github.com/trynoice/android-app](https://github.com/trynoice/android-app)
