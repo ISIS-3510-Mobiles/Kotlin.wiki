@@ -10,15 +10,15 @@
 
 Noice is an app designed to create personalized sound environments to help users stay calm, focused, and relaxed. It allows users to mix various sounds at different volume levels to craft the perfect ambient atmosphere. The app's core functionalities include:
 
-Sound Mixing and Customization:
-
-Users can combine different sounds (such as nature sounds, weather noises, or everyday sounds) and adjust the volume of each to create a personalized soundscape.
+-Sound Mixing and Customization:Users can combine different sounds (such as nature sounds, weather noises, or everyday sounds) and adjust the volume of each to create a personalized soundscape.
 - The app offers a rich sound library divided into categories: Life (birds, crickets, wolves), Weather (rain, thunder), Places (coffee shop, library), Travel (train, in-flight), Things (fan, wind chimes), and Raw Noise (white noise, pink noise).
 - Productivity and Relaxation Tools:Users can use these customized sounds to mask distractions, aid concentration, reduce stress and anxiety, or help with sleep and meditation.The app also includes tools like a sleep timer, alarm clock, and mindful alarms that start the day with gentle, soothing sounds.
 - Personalized and Random Mix Generation:Users can create and save their sound mixes or use the random mix generator to suit different moods.
 
 - Integration with Other Devices:Noice supports Chromecast, allowing users to stream their soundscapes on larger devices.
 It also integrates with other music players, allowing simultaneous playback.
+
+Some of the functionalities we were able to observe firsthand are as follows:
 
 ### Revenue Model:
 Noice follows a freemium model with both free and premium offerings:
