@@ -60,7 +60,7 @@ The project is being translated into 40 different languages, making it available
 As of now, the translation project is 59.7% complete, indicating that more than half of the content is available in these target languages, but there is still work to be done to achieve full localization.
 
 ![image](https://github.com/user-attachments/assets/7058f8b5-aa2c-4427-8c12-bd2cb3a335ef)
-![image](https://github.com/user-attachments/assets/48ebed07-04fe-4e6a-80b5-4c1a3cae7a50)
+
 
 
 ### Interesting Aspects:
