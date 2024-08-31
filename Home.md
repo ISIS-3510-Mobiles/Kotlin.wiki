@@ -63,8 +63,6 @@ Other files (LICENSE, Gradle, etc.) contribute less than 1% each.
 ![image](https://github.com/user-attachments/assets/da75859d-657d-4aac-873d-ccd97573cbe0)
 ![image](https://github.com/user-attachments/assets/d0f934a8-f2c8-420b-90ca-d0f79411b3f6)
 
-Forks and Branches:
-
 The repository has several branches, as evidenced by the multiple dependabot branches shown in the second image. These branches are used for dependency updates and feature or bug-fix developments.
 Important Components:
 
