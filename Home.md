@@ -37,33 +37,60 @@ Gracias por la aclaración. Aquí tienes la descripción de la app "Noice" adapt
 ### Programming Languages:
 ![image](https://github.com/user-attachments/assets/69182560-1280-4ccb-8827-aef073b9163f)
 
+Primary Language: Kotlin accounts for 99.5% of the codebase, highlighting it as the primary language used for app development. Kotlin is a modern language known for its safety features like null safety and conciseness, which enhances app stability and performance.
+
+Other Languages: The remaining 0.5% likely includes XML for layout designs, Gradle scripts for build configurations.
 
 ### Commits:
 ![image](https://github.com/user-attachments/assets/7788d313-8882-48e3-821c-10f80c705440)
+
+Total Commits: The repository has a total of 2,411 commits, demonstrating substantial development and maintenance efforts over time.
+
 ![image](https://github.com/user-attachments/assets/0e82158e-0db3-4647-9aaa-14cf2474a0f2)
 
+Recent Activity: Over the last year, the repository has seen 45 commits. This indicates ongoing but moderate activity, likely focusing on maintenance, minor feature enhancements, or bug fixes.
+Commit Pattern: The commit graph shows sporadic activity throughout the year with no significant concentration on any specific day of the week, suggesting contributions are made as needed rather than on a strict schedule.
 
 ### Lines Of Code:
 ![image](https://github.com/user-attachments/assets/55a64f49-5659-44aa-8e79-250927fd5b7d)
+
+The total lines of code in the repository are 39,493. The breakdown includes:
+.kt (Kotlin) files: 23,947 lines (60.6%)
+.xml files: 13,990 lines (35.4%)
+Other files (LICENSE, Gradle, etc.) contribute less than 1% each.
 
 ### Components(Forks,branches):
 ![image](https://github.com/user-attachments/assets/da75859d-657d-4aac-873d-ccd97573cbe0)
 ![image](https://github.com/user-attachments/assets/d0f934a8-f2c8-420b-90ca-d0f79411b3f6)
 
+Forks and Branches:
+
+The repository has several branches, as evidenced by the multiple dependabot branches shown in the second image. These branches are used for dependency updates and feature or bug-fix developments.
+Important Components:
+
+Dependency Management: There is active usage of Dependabot for updating various dependencies, such as Gradle and Bundler. This indicates good maintenance practices for ensuring the app is secure and up-to-date.
+Sound Library: The repository includes a rich sound library divided into categories (Life, Weather, Places, Travel, Things, Raw Noise) with specific sounds like birds, rain, and white noise.
+App Permissions: The app requests several permissions to function properly, such as network access, running at startup, and preventing the device from sleeping. These are essential for features like continuous playback, alarms, and dynamic sound downloading.
+
 ---
 
 ## 3. Business Questions
+Type 2 Business Questions:
 
-### Business Questions Type 2
-BQ Type 2 Example 1: How often do users engage with the alarm clock feature?
-Data Source: User activity logs stored in the app’s backend database or analytics tool.
-Display in the App: This information is not directly displayed in the mobile app, but it could be used for internal analytics to understand the usage patterns of the alarm clock feature, such as the frequency of use or the time of day it is most active.
-BQ Type 2 Example 2: What sound combinations are most frequently used by users?
-Data Source: Aggregated user data collected anonymously from the app, tracking the combinations of sounds selected by users and the frequency of each combination.
-Display in the App: This information is not displayed to users but could help developers understand user preferences, enabling them to enhance the app by adding more popular sound options or combinations.
+Question: How frequently do users utilize specific sound categories (e.g., Life, Weather, Places)?
 
-### Business Questions Type 4/5 
-BQ4 Example: How does offering a premium version with extra features impact user retention and conversion rates?
-Data Source: Internal metrics such as user retention rates, premium subscription rates, churn rates, and conversion rates from free to premium users.
-Benefit to the Business: Understanding this metric can help Noice optimize its free and premium features to increase user retention and conversion rates. For example, if a significant number of users convert to premium for offline playback or high-quality audio, the app could highlight these features more prominently to attract more premium subscribers. Additionally, this insight can help in adjusting the pricing or bundling of premium features to maximize revenue.
+Possible Data Source: Usage data collected from the app, specifically from user interactions with the sound library. This can be logged anonymously to track which sound types are most commonly played.
+Display on Mobile App: Insights can be displayed in the app through a dashboard or user statistics page, showing the most played sounds or categories. This data can also be leveraged for personalized sound suggestions.
+
+Question: What are the peak times for app usage?
+
+Possible Data Source: Usage logs, timestamp data from app sessions.
+Display on Mobile App: Analyzed data can be displayed as user insights, allowing users to see their app usage trends. The app might also use this data to send notifications or reminders at optimal times to encourage usage.
+
+Type 4/5 Business Questions:
+
+Question: How can user engagement be increased to boost app retention and premium subscriptions?
+Possible Data Source: Analytics data from in-app events, such as sound plays, mix creations, and alarm settings. Data on user session length and frequency of use can be valuable.
+Benefit to Business/App:
+Type 4/5 Benefits: The app can use this data to create targeted marketing strategies, like offering free trials of premium features to frequent users or creating personalized notifications to re-engage users. Additionally, insights from usage patterns could inform future updates, enhancing user experience and encouraging more people to switch to premium subscriptions.
 
