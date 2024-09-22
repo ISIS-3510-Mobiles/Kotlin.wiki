@@ -138,15 +138,22 @@ The Noice app utilizes GitHub Actions extensively to automate key aspects of its
 ## 3. Business Questions
 Type 2 Business Questions:
 
-Question: How frequently do users utilize specific sound categories (e.g., Life, Weather, Places)?
+Question: How frequently do users set alarms for specific days of the week?
 
-Possible Data Source: Usage data collected from the app, specifically from user interactions with the sound library. This can be logged anonymously to track which sound types are most commonly played.
-Display on Mobile App: Insights can be displayed in the app through a dashboard or user statistics page, showing the most played sounds or categories. This data can also be leveraged for personalized sound suggestions.
+![WhatsApp Image 2024-09-22 at 2 23 54 AM](https://github.com/user-attachments/assets/34d15f0b-add1-4129-93b7-c9637422daa5)
+![image](https://github.com/user-attachments/assets/80754c57-c4f1-4464-b100-e649863f7d14)
 
-Question: What are the peak times for app usage?
 
-Possible Data Source: Usage logs, timestamp data from app sessions.
-Display on Mobile App: Analyzed data can be displayed as user insights, allowing users to see their app usage trends. The app might also use this data to send notifications or reminders at optimal times to encourage usage.
+Possible Data Source: Data can be collected from each alarm setup, tracking the specific days selected by the user (e.g., weekdays, weekends, or custom days). This information could be stored each time the user creates or modifies an alarm.
+Display on Mobile App: Currently the application shows the days of the week as letters (D,S,T,Q, etc short for the name of the days in portuguese).In the Alarms screen, the app could show a summary like, “You set alarms most frequently on Mondays and Wednesdays” or “Your most common alarm schedule is weekdays at 7:00 AM.” This data could be presented as part of the alarm overview, helping users better understand their alarm-setting habits and optimize their routines. 
+
+Question: What are the most commonly selected ringtones for alarms?
+
+![image](https://github.com/user-attachments/assets/b4c20a3e-d45e-4fd3-a5ec-b9e5e156d695)
+![WhatsApp Image 2024-09-22 at 2 47 12 AM (1)](https://github.com/user-attachments/assets/aeda2a4b-8d6b-4709-a908-91a79a2032fa)
+
+Possible Data Source: Data can be gathered every time a user selects a ringtone option for an alarm. This data can show the most frequently chosen sounds.
+Display on Mobile App: The app could display a on top of the sound options of the user’s preferences in the alarm setup, such as a section named: “Your most used sounds 'Andando na Neve' & 'Beach'. This would allow users to choose from their favorite sounds faster based on insights from their preferences.
 
 Type 4/5 Business Questions:
 
