@@ -138,7 +138,7 @@ The Noice app utilizes GitHub Actions extensively to automate key aspects of its
 ## 3. Business Questions
 Type 2 Business Questions:
 
-** Question** : How frequently do users set alarms for specific days of the week?
+- **Question** : How frequently do users set alarms for specific days of the week?
 
 ![WhatsApp Image 2024-09-22 at 2 23 54 AM](https://github.com/user-attachments/assets/34d15f0b-add1-4129-93b7-c9637422daa5)
 ![image](https://github.com/user-attachments/assets/80754c57-c4f1-4464-b100-e649863f7d14)
@@ -147,7 +147,7 @@ Type 2 Business Questions:
 Possible Data Source: Data can be collected from each alarm setup, tracking the specific days selected by the user (e.g., weekdays, weekends, or custom days). This information could be stored each time the user creates or modifies an alarm.
 Display on Mobile App: Currently the application shows the days of the week as letters (D,S,T,Q, etc short for the name of the days in portuguese).In the Alarms screen, the app could show a summary like, “You set alarms most frequently on Mondays and Wednesdays” or “Your most common alarm schedule is weekdays at 7:00 AM.” This data could be presented as part of the alarm overview, helping users better understand their alarm-setting habits and optimize their routines. 
 
-** Question **: What are the most commonly selected ringtones for alarms?
+- **Question**: What are the most commonly selected ringtones for alarms?
 
 ![image](https://github.com/user-attachments/assets/b4c20a3e-d45e-4fd3-a5ec-b9e5e156d695)
 ![WhatsApp Image 2024-09-22 at 2 47 12 AM (1)](https://github.com/user-attachments/assets/aeda2a4b-8d6b-4709-a908-91a79a2032fa)
