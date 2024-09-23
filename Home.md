@@ -157,7 +157,7 @@ Display on Mobile App: The app could display a on top of the sound options of th
 
 Type 4/5 Business Questions:
 
-Question: How can user engagement be increased to boost app retention and premium subscriptions?
+**Question: How can user engagement be increased to boost app retention and premium subscriptions?**
 
 Possible Data Source: Analytics data from in-app events, such as sound plays, mix creations, and alarm settings. Data on user session length and frequency of use can be valuable.
 
