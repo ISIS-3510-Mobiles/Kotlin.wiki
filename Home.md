@@ -136,7 +136,7 @@ The Noice app utilizes GitHub Actions extensively to automate key aspects of its
 ---
 
 ## 3. Business Questions
-Type 2 Business Questions:
+**Type 2 Business Questions:**
 
 - **Question : How frequently do users set alarms for specific days of the week?**
 
@@ -155,12 +155,12 @@ Display on Mobile App: Currently the application shows the days of the week as l
 Possible Data Source: Data can be gathered every time a user selects a ringtone option for an alarm. This data can show the most frequently chosen sounds.
 Display on Mobile App: The app could display a on top of the sound options of the user’s preferences in the alarm setup, such as a section named: “Your most used sounds 'Andando na Neve' & 'Beach'. This would allow users to choose from their favorite sounds faster based on insights from their preferences.
 
-Type 4/5 Business Questions:
+**Type 4/5 Business Questions:**
 
 **Question: How can user engagement be increased to boost app retention and premium subscriptions?**
 
 Possible Data Source: Analytics data from in-app events, such as sound plays, mix creations, and alarm settings. Data on user session length and frequency of use can be valuable.
 
-**Benefit to Business/App:**
+Benefit to Business/App:
 Type 4/5 Benefits: The app can use this data to create targeted marketing strategies, like offering free trials of premium features to frequent users or creating personalized notifications to re-engage users. Additionally, insights from usage patterns could inform future updates, enhancing user experience and encouraging more people to switch to premium subscriptions.
 
