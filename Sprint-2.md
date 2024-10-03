@@ -231,15 +231,15 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Profile View Screenshot
 
-![Profile View](path_to_profile_view_screenshot.png)
+![Profile View](https://github.com/user-attachments/assets/5cb406f2-0c83-4229-836b-38d0f50773c7)
 
 ### Products List View Screenshot
 
-![Products List View](path_to_products_list_view_screenshot.png)
+![image](https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23)
 
 ### Shopping Cart View Screenshot
 
-![Shopping Cart View](path_to_shopping_cart_view_screenshot.png)
+![image](https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2)
 
 ### Product Detail View Screenshot
 
@@ -247,7 +247,7 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Navigation Bar Screenshot
 
-![Navigation Bar](path_to_navigation_bar_screenshot.png)
+![image](https://github.com/user-attachments/assets/4d7e8c78-b72e-4246-8bf6-f1351c79d633)
 
 ### High-Level Architecture Diagram
 
