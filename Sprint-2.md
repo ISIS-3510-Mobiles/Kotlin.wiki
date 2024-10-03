@@ -433,6 +433,10 @@ Please replace the placeholders below with actual images and diagrams.
 
 ![Shopping Cart View](https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2)
 
+### Payment process
+
+<img width="339" alt="Captura de pantalla 2024-10-02 a la(s) 11 47 42 p m" src="https://github.com/user-attachments/assets/d60666d1-1160-4089-8f99-8eae79d1a1aa">
+
 ### Product Detail View Screenshot
 
 ![Product Detail View](path_to_product_detail_view_screenshot.png)
