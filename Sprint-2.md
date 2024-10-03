@@ -1,473 +1,473 @@
-# Documentación del Sprint 2 - Aplicación Ecostyle
+# Sprint 2 Documentation - Ecostyle Application
 
-Bienvenido al wiki del repositorio de la aplicación Ecostyle. Este documento describe el progreso realizado durante el Sprint 2, detallando las preguntas de negocio implementadas, funcionalidades, pipeline de análisis, diseño arquitectónico y la justificación detrás de nuestras elecciones.
-
----
-
-## Tabla de Contenidos
-
-1. [Lista de Preguntas de Negocio](#1-lista-de-preguntas-de-negocio)
-   - [Tipo y Justificación](#tipo-y-justificación)
-2. [Funcionalidades Implementadas](#2-funcionalidades-implementadas)
-   - [Funcionalidad Usando un Sensor del Teléfono](#funcionalidad-usando-un-sensor-del-teléfono)
-   - [Funcionalidad que Responde Preguntas Tipo 2](#funcionalidad-que-responde-preguntas-tipo-2)
-   - [Funcionalidad Sensible al Contexto](#funcionalidad-sensible-al-contexto)
-   - [Funcionalidad de Característica Inteligente](#funcionalidad-de-característica-inteligente)
-   - [Autenticación de Usuario y Servicios Externos](#autenticación-de-usuario-y-servicios-externos)
-3. [Stack/Pipeline de Análisis](#3-stackpipeline-de-análisis)
-4. [Descripción de la Arquitectura](#4-descripción-de-la-arquitectura)
-   - [Diagramas Arquitectónicos, Patrones y Tácticas](#diagramas-arquitectónicos-patrones-y-tácticas)
-5. [Justificación de las Decisiones de Diseño Arquitectónico](#5-justificación-de-las-decisiones-de-diseño-arquitectónico)
-6. [Implementación del Diseño Arquitectónico Propuesto](#6-implementación-del-diseño-arquitectónico-propuesto)
-7. [Implementación de las Preguntas de Negocio](#7-implementación-de-las-preguntas-de-negocio)
-8. [Marcadores de Posición para Imágenes y Diagramas](#8-marcadores-de-posición-para-imágenes-y-diagramas)
-9. [Conclusión](#9-conclusión)
+Welcome to the wiki of the Ecostyle application repository. This document outlines the progress made during Sprint 2, detailing the implemented business questions, functionalities, analysis pipeline, architectural design, and the justification behind our choices.
 
 ---
 
-## 1. Lista de Preguntas de Negocio
+## Table of Contents
 
-### Tipo y Justificación
-
-Hemos seleccionado las siguientes preguntas de negocio para implementar en este sprint:
-
-#### **Pregunta de Negocio Tipo 1 (Telemetría de la App):**
-
-1. **Pregunta:** "¿En qué día de la semana los usuarios registran más horas en la aplicación?"
-
-   - **Tipo:** Tipo 1 (Análisis Descriptivo)
-   - **Contexto:** Saber cuándo los usuarios están más activos puede ayudar a adaptar la entrega de contenido, actualizaciones de funciones y actividades promocionales en momentos en que es más probable que sean vistos e interactuados. Esta métrica simple puede impactar significativamente las estrategias de compromiso del usuario.
-
-#### **Preguntas de Negocio Tipo 2 (Mejora Directa de la Experiencia del Usuario):**
-
-2. **Pregunta:** "¿Con qué frecuencia las notificaciones conducen directamente a una compra, y qué factores influyen en si los usuarios actúan sobre ellas?"
-
-   - **Tipo:** Tipo 2 (Análisis Diagnóstico)
-   - **Contexto:** Analizar la efectividad de las notificaciones nos permite refinar las estrategias de marketing, mejorar las tasas de conversión y adaptar las notificaciones a las preferencias del usuario.
-
-3. **Pregunta:** "¿Qué puntos específicos en el proceso de pago contribuyen más al abandono del carrito, y cómo pueden abordarse para mejorar las tasas de conversión?"
-
-   - **Tipo:** Tipo 2 (Análisis Diagnóstico)
-   - **Contexto:** Esta pregunta se centra en identificar los principales puntos de dolor dentro del proceso de pago que llevan al abandono del carrito. Al entender qué pasos hacen que los usuarios abandonen sus compras, se pueden hacer mejoras específicas para mejorar la experiencia general del usuario y aumentar las tasas de conversión.
-
-4. **Pregunta:** "¿Qué tan importante es para los usuarios agregar una foto de perfil?"
-
-   - **Tipo:** Tipo 2 (Análisis Descriptivo)
-   - **Contexto:** Comprender la importancia de la personalización del perfil, como agregar una foto de perfil, puede ayudar a mejorar el compromiso del usuario y las funciones de personalización. Este conocimiento nos permite priorizar características que contribuyen a la satisfacción y retención del usuario.
+1. [List of Business Questions](#1-list-of-business-questions)
+   - [Type and Justification](#type-and-justification)
+2. [Implemented Functionalities](#2-implemented-functionalities)
+   - [Functionality Using a Phone Sensor](#functionality-using-a-phone-sensor)
+   - [Functionality Addressing Type 2 Questions](#functionality-addressing-type-2-questions)
+   - [Context-Aware Functionality](#context-aware-functionality)
+   - [Intelligent Feature Functionality](#intelligent-feature-functionality)
+   - [User Authentication and External Services](#user-authentication-and-external-services)
+3. [Analysis Stack/Pipeline](#3-analysis-stackpipeline)
+4. [Architecture Description](#4-architecture-description)
+   - [Architectural Diagrams, Patterns, and Tactics](#architectural-diagrams-patterns-and-tactics)
+5. [Justification of Architectural Design Decisions](#5-justification-of-architectural-design-decisions)
+6. [Implementation of the Proposed Architectural Design](#6-implementation-of-the-proposed-architectural-design)
+7. [Implementation of Business Questions](#7-implementation-of-business-questions)
+8. [Placeholders for Images and Diagrams](#8-placeholders-for-images-and-diagrams)
+9. [Conclusion](#9-conclusion)
 
 ---
 
-## 2. Funcionalidades Implementadas
+## 1. List of Business Questions
 
-### Funcionalidad Usando un Sensor del Teléfono
+### Type and Justification
 
-**Personalización de Perfil Usando el Sensor de Cámara**
+We have selected the following business questions to implement in this sprint:
 
-- **Descripción:** Los usuarios pueden personalizar sus perfiles actualizando sus fotos de perfil usando el sensor de cámara.
-- **Características:**
-  - Capturar o seleccionar una foto de perfil usando la cámara.
-  - Actualizar y guardar la foto de perfil.
-- **Tecnología Utilizada:** Sensor de cámara del dispositivo.
+#### **Type 1 Business Question (App Telemetry):**
 
-<img src="https://github.com/user-attachments/assets/5cb406f2-0c83-4229-836b-38d0f50773c7" alt="Vista de Perfil" width="200"/>
+1. **Question:** "On which day of the week do users log the most hours in the application?"
 
-### Funcionalidad que Responde Preguntas Tipo 2
+   - **Type:** Type 1 (Descriptive Analysis)
+   - **Context:** Knowing when users are most active can help tailor content delivery, feature updates, and promotional activities to times when they are more likely to be seen and engaged with. This simple metric can significantly impact user engagement strategies.
 
-**Funcionalidad de Carrito y Pago**
+#### **Type 2 Business Questions (Direct Improvement of User Experience):**
 
-- **Descripción:** Implementa el seguimiento de datos de telemetría para analizar el comportamiento del usuario en el proceso de pago, con el objetivo de reducir las tasas de abandono del carrito.
-- **Características:**
-  - Rastrea interacciones del usuario durante el proceso de pago.
-  - Identifica puntos donde los usuarios abandonan el carrito.
-- **Propósito:** Proporciona datos para responder la pregunta de negocio sobre el abandono del carrito y mejorar las tasas de conversión.
+2. **Question:** "How often do notifications lead directly to a purchase, and what factors influence whether users act on them?"
 
-<img src="https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2" alt="Vista del Carrito" width="200"/>
+   - **Type:** Type 2 (Diagnostic Analysis)
+   - **Context:** Analyzing the effectiveness of notifications allows us to refine marketing strategies, improve conversion rates, and tailor notifications to user preferences.
 
-**Importancia de la Foto de Perfil**
+3. **Question:** "What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?"
 
-- **Descripción:** Rastrea con qué frecuencia los usuarios agregan o actualizan sus fotos de perfil para comprender su impacto en el compromiso del usuario.
-- **Características:**
-  - Monitorea actualizaciones de fotos de perfil.
-  - Analiza la correlación con la actividad del usuario.
-- **Propósito:** Proporciona datos para responder la pregunta de negocio sobre la importancia de la personalización del perfil.
+   - **Type:** Type 2 (Diagnostic Analysis)
+   - **Context:** This question focuses on identifying the main pain points within the checkout process that lead to cart abandonment. Understanding which steps cause users to abandon their purchases allows for targeted improvements to enhance the overall user experience and increase conversion rates.
 
-### Funcionalidad Sensible al Contexto
+4. **Question:** "How important is it for users to add a profile photo?"
 
-**Listado de Productos Basado en Ubicación**
-
-- **Descripción:** La aplicación utiliza la ubicación del usuario y los datos de navegación para proporcionar recomendaciones de productos sensibles al contexto.
-- **Características:**
-  - Organiza productos basados en la proximidad a la ubicación del usuario.
-  - Prioriza artículos basados en el historial de navegación reciente.
-- **Tecnología Utilizada:** Sensor de ubicación del dispositivo.
-
-<img src="https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23" alt="Vista de Lista de Productos" width="200"/>
-
-### Funcionalidad de Característica Inteligente
-
-**Recomendaciones Inteligentes**
-
-- **Descripción:** Genera una lista de productos similares basados en el artículo que el usuario está viendo actualmente.
-- **Características:**
-  - Recomienda productos con palabras clave similares.
-  - Prioriza opciones asequibles si los artículos similares son limitados.
-- **Propósito:** Mejora la experiencia de compra al proporcionar recomendaciones personalizadas.
-
-### Autenticación de Usuario y Servicios Externos
-
-**Autenticación de Usuario Usando Firebase**
-
-- **Descripción:** Los usuarios pueden registrarse e iniciar sesión en la aplicación de forma segura.
-- **Características:**
-  - Registro de usuario con correo electrónico y contraseña.
-  - Funcionalidad de inicio de sesión seguro.
-- **Tecnología Utilizada:** Firebase Authentication y Firestore.
-
-**Integración de Servicios Externos**
-
-- **Descripción:** La aplicación utiliza servicios de Firebase para autenticación, base de datos y análisis.
-- **Características:**
-  - Almacena datos de usuario, listados de productos y eventos analíticos.
-  - Utiliza Firebase Cloud Storage para almacenar imágenes.
-- **Servicios Externos:** Firebase Authentication, Firestore, Cloud Storage y Analytics.
+   - **Type:** Type 2 (Descriptive Analysis)
+   - **Context:** Understanding the importance of profile customization, such as adding a profile photo, can help enhance user engagement and personalization features. This knowledge allows us to prioritize features that contribute to user satisfaction and retention.
 
 ---
 
-## 3. Stack/Pipeline de Análisis
+## 2. Implemented Functionalities
 
-Para responder nuestras preguntas de negocio, hemos diseñado un pipeline de análisis usando eventos de Firebase.
+### Functionality Using a Phone Sensor
 
-### Resumen
+**Profile Customization Using the Camera Sensor**
 
-El stack de análisis de Ecostyle aprovecha principalmente Firebase Analytics para recopilar, analizar y reportar interacciones de usuarios dentro de la aplicación.
+- **Description:** Users can personalize their profiles by updating their profile pictures using the camera sensor.
+- **Features:**
+  - Capture or select a profile picture using the camera.
+  - Update and save the profile picture.
+- **Technology Used:** Device camera sensor.
 
-### Pasos del Pipeline
+<img src="https://github.com/user-attachments/assets/5cb406f2-0c83-4229-836b-38d0f50773c7" alt="Profile View" width="250"/>
 
-1. **Seguimiento de Eventos:**
+### Functionality Addressing Type 2 Questions
 
-   - **Eventos de Sesión:** Rastrea cuándo los usuarios inician y cierran sesión para calcular la duración de las sesiones.
-   - **Eventos de Notificación:** Rastrea cuándo se envían, reciben y se interactúa con las notificaciones.
-   - **Eventos de Pago:** Rastrea interacciones del usuario durante el proceso de pago.
-   - **Actualizaciones de Foto de Perfil:** Rastrea con qué frecuencia los usuarios agregan o actualizan sus fotos de perfil.
+**Cart and Checkout Functionality**
 
-2. **Almacenamiento de Datos:**
+- **Description:** Implements telemetry data tracking to analyze user behavior during the checkout process, aiming to reduce cart abandonment rates.
+- **Features:**
+  - Tracks user interactions during checkout.
+  - Identifies points where users abandon the cart.
+- **Purpose:** Provides data to answer the business question about cart abandonment and improve conversion rates.
 
-   - Los eventos se almacenan en **Firebase Firestore** y **Firebase Analytics**.
+<img src="https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2" alt="Cart View" width="250"/>
 
-3. **Procesamiento de Datos:**
+**Importance of Profile Photo**
 
-   - Utiliza las herramientas analíticas de Firebase para agregar y procesar datos.
-   - Analiza las duraciones de las sesiones para determinar los días de mayor actividad.
-   - Evalúa la efectividad de las notificaciones correlacionando interacciones con eventos de compra.
-   - Identifica pasos en el proceso de pago donde los usuarios abandonan sus carritos.
-   - Evalúa la importancia de agregar foto de perfil analizando métricas de compromiso del usuario.
+- **Description:** Tracks how often users add or update their profile pictures to understand its impact on user engagement.
+- **Features:**
+  - Monitors profile photo updates.
+  - Analyzes correlation with user activity.
+- **Purpose:** Provides data to answer the business question about the importance of profile customization.
 
-4. **Reportes:**
+### Context-Aware Functionality
 
-   - Genera informes y paneles dentro de Firebase Analytics.
-   - Visualiza datos para extraer insights accionables.
+**Product Listing Based on Location**
 
-### Diagrama del Pipeline de Análisis
+- **Description:** The app uses the user's location and browsing data to provide context-aware product recommendations.
+- **Features:**
+  - Organizes products based on proximity to the user's location.
+  - Prioritizes items based on recent browsing history.
+- **Technology Used:** Device location sensor.
 
-<img src="https://github.com/user-attachments/assets/a8d7bb6c-8a87-44e6-a8a6-acdccf085549" alt="Diagrama del Pipeline de Análisis" width="400"/>
+<img src="https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23" alt="Product List View" width="250"/>
+
+### Intelligent Feature Functionality
+
+**Smart Recommendations**
+
+- **Description:** Generates a list of similar products based on the item the user is currently viewing.
+- **Features:**
+  - Recommends products with similar keywords.
+  - Prioritizes affordable options if similar items are limited.
+- **Purpose:** Enhances the shopping experience by providing personalized recommendations.
+
+### User Authentication and External Services
+
+**User Authentication Using Firebase**
+
+- **Description:** Users can sign up and log in to the app securely.
+- **Features:**
+  - User registration with email and password.
+  - Secure login functionality.
+- **Technology Used:** Firebase Authentication and Firestore.
+
+**Integration of External Services**
+
+- **Description:** The app uses Firebase services for authentication, database, and analytics.
+- **Features:**
+  - Stores user data, product listings, and analytical events.
+  - Uses Firebase Cloud Storage to store images.
+- **External Services:** Firebase Authentication, Firestore, Cloud Storage, and Analytics.
 
 ---
 
-## 4. Descripción de la Arquitectura
+## 3. Analysis Stack/Pipeline
 
-### Diagramas Arquitectónicos, Patrones y Tácticas
+To answer our business questions, we have designed an analysis pipeline using Firebase events.
 
-Nuestra aplicación está construida utilizando el patrón arquitectónico **Model-View-ViewModel (MVVM)**, junto con el patrón de diseño **Repositorio** para la gestión de datos.
+### Overview
 
-#### Patrón Arquitectónico MVVM
+The Ecostyle analysis stack primarily leverages Firebase Analytics to collect, analyze, and report user interactions within the app.
 
-1. **Modelo:**
+### Pipeline Steps
 
-   - Gestiona los datos y la lógica de negocio.
-   - Representa estructuras de datos e interactúa con fuentes de datos como Firebase Firestore.
+1. **Event Tracking:**
 
-2. **Vista:**
+   - **Session Events:** Tracks when users log in and out to calculate session durations.
+   - **Notification Events:** Tracks when notifications are sent, received, and interacted with.
+   - **Checkout Events:** Tracks user interactions during the checkout process.
+   - **Profile Photo Updates:** Tracks how often users add or update their profile pictures.
 
-   - Representa los componentes de interfaz de usuario que muestran datos y capturan la entrada del usuario.
-   - Incluye pantallas como Inicio de Sesión, Registro, Perfil, Lista de Productos, etc.
+2. **Data Storage:**
+
+   - Events are stored in **Firebase Firestore** and **Firebase Analytics**.
+
+3. **Data Processing:**
+
+   - Uses Firebase's analytical tools to aggregate and process data.
+   - Analyzes session durations to determine peak activity days.
+   - Evaluates notification effectiveness by correlating interactions with purchase events.
+   - Identifies steps in the checkout process where users abandon their carts.
+   - Assesses the importance of adding a profile photo by analyzing user engagement metrics.
+
+4. **Reporting:**
+
+   - Generates reports and dashboards within Firebase Analytics.
+   - Visualizes data to extract actionable insights.
+
+### Analysis Pipeline Diagram
+
+<img src="https://github.com/user-attachments/assets/a8d7bb6c-8a87-44e6-a8a6-acdccf085549" alt="Analysis Pipeline Diagram" width="500"/>
+
+---
+
+## 4. Architecture Description
+
+### Architectural Diagrams, Patterns, and Tactics
+
+Our application is built using the **Model-View-ViewModel (MVVM)** architectural pattern, along with the **Repository** design pattern for data management.
+
+#### MVVM Architectural Pattern
+
+1. **Model:**
+
+   - Manages data and business logic.
+   - Represents data structures and interacts with data sources like Firebase Firestore.
+
+2. **View:**
+
+   - Represents the UI components that display data and capture user input.
+   - Includes screens such as Login, Registration, Profile, Product List, etc.
 
 3. **ViewModel:**
 
-   - Actúa como intermediario entre el Modelo y la Vista.
-   - Maneja la presentación de datos y la lógica de la interfaz de usuario sin mantener referencias a la Vista.
+   - Acts as an intermediary between the Model and the View.
+   - Handles data presentation and UI logic without maintaining references to the View.
 
-#### Patrones y Tácticas
+#### Patterns and Tactics
 
-1. **Patrón MVVM:**
+1. **MVVM Pattern:**
 
-   - **Separación de Responsabilidades:** Desacopla la interfaz de usuario de la lógica de negocio.
-   - **Mantenibilidad y Escalabilidad:** Facilita la gestión y extensión de la aplicación.
-   - **Testeabilidad:** Los ViewModels pueden ser probados de forma independiente.
+   - **Separation of Concerns:** Decouples the UI from business logic.
+   - **Maintainability and Scalability:** Facilitates managing and extending the application.
+   - **Testability:** ViewModels can be tested independently.
 
-2. **Patrón de Repositorio:**
+2. **Repository Pattern:**
 
-   - Proporciona una API centralizada para el acceso a datos.
-   - Abstrae la capa de datos, facilitando el intercambio de fuentes de datos.
+   - Provides a centralized API for data access.
+   - Abstracts the data layer, making it easy to swap data sources.
 
-3. **Patrón Observador:**
+3. **Observer Pattern:**
 
-   - Permite que los componentes de la interfaz de usuario reaccionen a cambios de datos mediante LiveData u otros mecanismos similares.
+   - Allows UI components to react to data changes using LiveData or similar mechanisms.
 
-4. **Inyección de Dependencias:**
+4. **Dependency Injection:**
 
-   - Promueve el desacoplamiento proporcionando dependencias desde fuentes externas.
+   - Promotes decoupling by providing dependencies from external sources.
 
-#### Diagramas Arquitectónicos
+#### Architectural Diagrams
 
-##### Diagrama de Arquitectura de Alto Nivel
+##### High-Level Architecture Diagram
 
-<img src="path_to_high_level_architecture_diagram.png" alt="Diagrama de Arquitectura de Alto Nivel" width="400"/>
+<img src="path_to_high_level_architecture_diagram.png" alt="High-Level Architecture Diagram" width="500"/>
 
-##### Diagrama de Estructura MVVM
+##### MVVM Structure Diagram
 
-<img src="https://github.com/user-attachments/assets/a45b7ea3-4d3b-440a-90be-5ec111312b35" alt="Diagrama de Estructura MVVM" width="400"/>
-
----
-
-## 5. Justificación de las Decisiones de Diseño Arquitectónico
-
-### Patrón MVVM
-
-Elegimos el patrón arquitectónico **MVVM** debido a sus numerosas ventajas:
-
-1. **Separación de Responsabilidades:**
-
-   - **Desacoplamiento de Componentes:** Permite el desarrollo independiente de la interfaz de usuario y la lógica de negocio.
-   - **Mantenibilidad:** Facilita actualizaciones y mantenimiento más sencillos.
-
-2. **Mejora de la Testeabilidad:**
-
-   - **Pruebas Unitarias:** Permite probar los ViewModels sin dependencias de la interfaz de usuario.
-   - **Mocking de Dependencias:** Simplifica las pruebas al permitir un fácil mocking.
-
-3. **Soporte de Enlace de Datos:**
-
-   - **Actualizaciones Reactivas de la Interfaz de Usuario:** Actualiza automáticamente la interfaz de usuario cuando cambian los datos.
-   - **Código Repetitivo Reducido:** Minimiza el código repetitivo para actualizaciones de la interfaz de usuario.
-
-4. **Escalabilidad:**
-
-   - **Desarrollo Modular:** Soporta la adición de nuevas características con impacto mínimo.
-   - **Colaboración en Equipo:** Permite que diferentes miembros del equipo trabajen simultáneamente en Modelos, Vistas y ViewModels.
-
-5. **Soporte de Comunidad y Framework:**
-
-   - Se alinea con los Componentes de Arquitectura de Android y cuenta con un fuerte respaldo de la comunidad.
-
-### Patrón de Repositorio
-
-- **Abstracción y Flexibilidad de Datos:**
-
-  - Centraliza el acceso a datos y permite el intercambio fácil de fuentes de datos.
-  - Simplifica la gestión de datos y promueve la reutilización de código.
-
-### Servicios de Firebase
-
-- **Datos en Tiempo Real y Escalabilidad:**
-
-  - Proporciona sincronización en tiempo real de datos.
-  - Se escala automáticamente con las necesidades de la aplicación.
-
-- **Suite Integral:**
-
-  - Ofrece servicios de autenticación, base de datos, almacenamiento y análisis.
-  - Reduce el tiempo de desarrollo al manejar servicios backend.
-
-### Uso de Sensores
-
-- **Sensor de Cámara:**
-
-  - Mejora el compromiso del usuario a través de perfiles personalizados.
-
-- **Sensor de Ubicación:**
-
-  - Permite características sensibles al contexto para una experiencia de usuario personalizada.
-
-### Características Inteligentes y Notificaciones
-
-- **Compromiso del Usuario:**
-
-  - Las recomendaciones y notificaciones personalizadas aumentan la interacción del usuario.
-  - Proporciona datos para analizar el comportamiento del usuario y mejorar las características.
-
-### Autenticación de Usuario y Seguridad
-
-- **Acceso Seguro:**
-
-  - Protege los datos del usuario y asegura que solo usuarios autenticados puedan acceder a ciertas funciones.
-
-- **Experiencia Personalizada:**
-
-  - Permite a los usuarios tener perfiles y preferencias personalizados.
+<img src="https://github.com/user-attachments/assets/a45b7ea3-4d3b-440a-90be-5ec111312b35" alt="MVVM Structure Diagram" width="500"/>
 
 ---
 
-## 6. Implementación del Diseño Arquitectónico Propuesto
+## 5. Justification of Architectural Design Decisions
 
-Esta sección describe los componentes del patrón de diseño MVVM utilizados en la aplicación, destacando sus roles y responsabilidades.
+### MVVM Pattern
 
-### Vistas
+We chose the **MVVM** architectural pattern due to its numerous advantages:
 
-- **Vista de Perfil:**
+1. **Separation of Concerns:**
 
-  - Gestiona la interfaz de usuario para el perfil del usuario.
-  - Permite a los usuarios actualizar su foto de perfil usando el sensor de cámara.
+   - **Component Decoupling:** Allows independent development of the UI and business logic.
+   - **Maintainability:** Facilitates easier updates and maintenance.
 
-- **Vista de Lista de Productos:**
+2. **Improved Testability:**
 
-  - Muestra una lista de productos disponibles.
-  - Permite a los usuarios agregar productos al carrito.
+   - **Unit Testing:** Enables testing ViewModels without UI dependencies.
+   - **Mocking Dependencies:** Simplifies testing by allowing easy mocking.
 
-- **Vista de Carrito de Compras:**
+3. **Data Binding Support:**
 
-  - Muestra el contenido del carrito de compras del usuario.
-  - Permite a los usuarios proceder al pago.
+   - **Reactive UI Updates:** Automatically updates the UI when data changes.
+   - **Reduced Boilerplate Code:** Minimizes repetitive code for UI updates.
 
-- **Vista de Detalle de Producto:**
+4. **Scalability:**
 
-  - Muestra información detallada sobre un producto seleccionado.
-  - Proporciona recomendaciones inteligentes para productos similares.
+   - **Modular Development:** Supports adding new features with minimal impact.
+   - **Team Collaboration:** Allows different team members to work simultaneously on Models, Views, and ViewModels.
+
+5. **Community and Framework Support:**
+
+   - Aligns with Android Architecture Components and has strong community backing.
+
+### Repository Pattern
+
+- **Data Abstraction and Flexibility:**
+
+  - Centralizes data access and allows easy swapping of data sources.
+  - Simplifies data management and promotes code reuse.
+
+### Firebase Services
+
+- **Real-Time Data and Scalability:**
+
+  - Provides real-time data synchronization.
+  - Automatically scales with the app's needs.
+
+- **Comprehensive Suite:**
+
+  - Offers authentication, database, storage, and analytics services.
+  - Reduces development time by handling backend services.
+
+### Use of Sensors
+
+- **Camera Sensor:**
+
+  - Enhances user engagement through personalized profiles.
+
+- **Location Sensor:**
+
+  - Enables context-aware features for a personalized user experience.
+
+### Intelligent Features and Notifications
+
+- **User Engagement:**
+
+  - Personalized recommendations and notifications increase user interaction.
+  - Provides data to analyze user behavior and improve features.
+
+### User Authentication and Security
+
+- **Secure Access:**
+
+  - Protects user data and ensures that only authenticated users can access certain features.
+
+- **Personalized Experience:**
+
+  - Allows users to have customized profiles and preferences.
+
+---
+
+## 6. Implementation of the Proposed Architectural Design
+
+This section describes the components of the MVVM design pattern used in the application, highlighting their roles and responsibilities.
+
+### Views
+
+- **Profile View:**
+
+  - Manages the UI for the user's profile.
+  - Allows users to update their profile picture using the camera sensor.
+
+- **Product List View:**
+
+  - Displays a list of available products.
+  - Allows users to add products to the cart.
+
+- **Shopping Cart View:**
+
+  - Shows the contents of the user's shopping cart.
+  - Allows users to proceed to checkout.
+
+- **Product Detail View:**
+
+  - Displays detailed information about a selected product.
+  - Provides smart recommendations for similar products.
 
 ### ViewModels
 
-- **ViewModel de Perfil:**
+- **Profile ViewModel:**
 
-  - Maneja la presentación de datos y la lógica para la Vista de Perfil.
-  - Interactúa con el Modelo para actualizar la información del usuario.
+  - Handles data presentation and logic for the Profile View.
+  - Interacts with the Model to update user information.
 
-- **ViewModel de Lista de Productos:**
+- **Product List ViewModel:**
 
-  - Gestiona los datos para la Vista de Lista de Productos.
-  - Recupera datos de productos del Repositorio.
+  - Manages data for the Product List View.
+  - Retrieves product data from the Repository.
 
-- **ViewModel de Carrito de Compras:**
+- **Shopping Cart ViewModel:**
 
-  - Gestiona los datos y la lógica para la Vista de Carrito de Compras.
-  - Maneja la adición y eliminación de artículos del carrito.
+  - Manages data and logic for the Shopping Cart View.
+  - Handles adding and removing items from the cart.
 
-- **ViewModel de Detalle de Producto:**
+- **Product Detail ViewModel:**
 
-  - Gestiona datos para la Vista de Detalle de Producto.
-  - Obtiene recomendaciones para productos similares.
+  - Manages data for the Product Detail View.
+  - Obtains recommendations for similar products.
 
-### Modelos
+### Models
 
-- **Modelo de Producto:**
+- **Product Model:**
 
-  - Representa la estructura de datos para los productos.
-  - Contiene propiedades del producto como nombre, precio, descripción, etc.
+  - Represents the data structure for products.
+  - Contains product properties like name, price, description, etc.
 
-- **Modelo de Usuario:**
+- **User Model:**
 
-  - Representa los datos del usuario.
-  - Contiene propiedades del usuario como nombre, correo electrónico, foto de perfil, etc.
+  - Represents user data.
+  - Contains user properties like name, email, profile photo, etc.
 
-### Repositorio
+### Repository
 
-- **Repositorio de Productos:**
+- **Product Repository:**
 
-  - Proporciona métodos de acceso a datos para los productos.
-  - Abstrae la recuperación de datos de Firebase Firestore.
+  - Provides data access methods for products.
+  - Abstracts data retrieval from Firebase Firestore.
 
-- **Repositorio de Usuario:**
+- **User Repository:**
 
-  - Gestiona el acceso a datos para la información del usuario.
-  - Maneja interacciones con Firebase Authentication y Firestore.
-
----
-
-## 7. Implementación de las Preguntas de Negocio
-
-### Pregunta de Negocio 1: ¿En qué día de la semana los usuarios registran más horas en la aplicación?
-
-- **Implementación:**
-
-  - **Seguimiento de Eventos:** Implementado en la Vista de Inicio de Sesión.
-  - **Recopilación de Datos:** Registra eventos de inicio y cierre de sesión con marcas de tiempo.
-  - **Análisis:** Utiliza Firebase Analytics para agregar duraciones de sesión por día.
-
-### Pregunta de Negocio 2: ¿Con qué frecuencia las notificaciones conducen directamente a una compra, y qué factores influyen en si los usuarios actúan sobre ellas?
-
-- **Implementación:**
-
-  - **Seguimiento de Notificaciones:** Implementado en el Servicio de Notificaciones.
-  - **Seguimiento de Eventos:** Registra cuándo se envían notificaciones y cuándo los usuarios interactúan con ellas.
-  - **Seguimiento de Compras:** Correlaciona interacciones de notificaciones con eventos de compra subsecuentes.
-
-### Pregunta de Negocio 3: ¿Qué puntos específicos en el proceso de pago contribuyen más al abandono del carrito, y cómo pueden abordarse para mejorar las tasas de conversión?
-
-- **Implementación:**
-
-  - **Seguimiento del Proceso de Pago:** Implementado en la Vista del Carrito.
-  - **Recopilación de Datos:** Rastrea interacciones del usuario durante el proceso de pago.
-  - **Análisis:** Identifica pasos donde los usuarios abandonan el carrito, permitiendo mejoras específicas.
-
-### Pregunta de Negocio 4: ¿Qué tan importante es para los usuarios agregar una foto de perfil?
-
-- **Implementación:**
-
-  - **Seguimiento de Foto de Perfil:** Implementado en la Vista de Perfil.
-  - **Recopilación de Datos:** Registra la frecuencia de adiciones o actualizaciones de fotos de perfil.
-  - **Análisis:** Correlaciona actualizaciones de foto de perfil con métricas de compromiso del usuario como duración de sesión y frecuencia de actividad.
+  - Manages data access for user information.
+  - Handles interactions with Firebase Authentication and Firestore.
 
 ---
 
-## 8. Marcadores de Posición para Imágenes y Diagramas
+## 7. Implementation of Business Questions
 
-Por favor, reemplace los marcadores a continuación con las imágenes y diagramas reales.
+### Business Question 1: On which day of the week do users log the most hours in the application?
 
-### Captura de Pantalla de la Vista de Perfil
+- **Implementation:**
 
-<img src="https://github.com/user-attachments/assets/5cb406f2-0c83-4229-836b-38d0f50773c7" alt="Vista de Perfil" width="200"/>
+  - **Event Tracking:** Implemented in the Login View.
+  - **Data Collection:** Records login and logout events with timestamps.
+  - **Analysis:** Uses Firebase Analytics to aggregate session durations by day.
 
-### Captura de Pantalla de la Vista de Lista de Productos
+### Business Question 2: How often do notifications lead directly to a purchase, and what factors influence whether users act on them?
 
-<img src="https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23" alt="Vista de Lista de Productos" width="200"/>
+- **Implementation:**
 
-### Captura de Pantalla de la Vista de Carrito de Compras
+  - **Notification Tracking:** Implemented in the Notification Service.
+  - **Event Tracking:** Records when notifications are sent and when users interact with them.
+  - **Purchase Tracking:** Correlates notification interactions with subsequent purchase events.
 
-<img src="https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2" alt="Vista del Carrito" width="200"/>
+### Business Question 3: What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?
 
-### Proceso de Pago
+- **Implementation:**
 
-<img src="https://github.com/user-attachments/assets/d60666d1-1160-4089-8f99-8eae79d1a1aa" alt="Proceso de Pago" width="200"/>
+  - **Checkout Process Tracking:** Implemented in the Cart View.
+  - **Data Collection:** Tracks user interactions during the checkout process.
+  - **Analysis:** Identifies steps where users abandon the cart, allowing for targeted improvements.
 
-### Captura de Pantalla de la Vista de Detalle de Producto
+### Business Question 4: How important is it for users to add a profile photo?
 
-<img src="https://github.com/user-attachments/assets/d146a867-2610-4a0c-99c6-8319ec3f1168" alt="Vista de Detalle de Producto" width="200"/>
+- **Implementation:**
 
-### Captura de Pantalla de la Barra de Navegación
-
-<img src="https://github.com/user-attachments/assets/4d7e8c78-b72e-4246-8bf6-f1351c79d633" alt="Barra de Navegación" width="200"/>
-
-### Notificación de Abandono de Carrito
-
-<img src="https://github.com/user-attachments/assets/875c0e5b-76d4-4456-8a80-60086441a0e3" alt="Notificación de Abandono de Carrito" width="200"/>
-
-### Notificación de Marketing
-
-<img src="https://github.com/user-attachments/assets/d7103b93-4264-4617-938c-9a640ed58228" alt="Notificación de Marketing" width="200"/>
-
-### Diagrama de Estructura MVVM
-
-<img src="https://github.com/user-attachments/assets/a45b7ea3-4d3b-440a-90be-5ec111312b35" alt="Diagrama de Estructura MVVM" width="400"/>
-
-### Diagrama del Pipeline de Análisis
-
-<img src="https://github.com/user-attachments/assets/a8d7bb6c-8a87-44e6-a8a6-acdccf085549" alt="Diagrama del Pipeline de Análisis" width="400"/>
-
-### Captura de Pantalla del Informe Analítico
-
-<img src="https://github.com/user-attachments/assets/eddcfe7c-c872-4896-bf78-c4ae77b2a1de" alt="Informe Analítico 1" width="400"/>
-<img src="https://github.com/user-attachments/assets/05f55fb2-dc0b-41ca-9f7e-2b53a99ee333" alt="Informe Analítico 2" width="400"/>
+  - **Profile Photo Tracking:** Implemented in the Profile View.
+  - **Data Collection:** Records the frequency of profile photo additions or updates.
+  - **Analysis:** Correlates profile photo updates with user engagement metrics such as session duration and activity frequency.
 
 ---
 
-## 9. Conclusión
+## 8. Placeholders for Images and Diagrams
 
-Esta documentación proporciona una visión general integral de las características y decisiones arquitectónicas realizadas durante el Sprint 2 para la aplicación Ecostyle. Al implementar estas funcionalidades y utilizar patrones arquitectónicos robustos como MVVM, buscamos entregar una aplicación de alta calidad, mantenible y escalable que satisfaga las necesidades de los usuarios y los objetivos del negocio.
+Please replace the placeholders below with the actual images and diagrams.
+
+### Screenshot of the Profile View
+
+<img src="https://github.com/user-attachments/assets/5cb406f2-0c83-4229-836b-38d0f50773c7" alt="Profile View" width="250"/>
+
+### Screenshot of the Product List View
+
+<img src="https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23" alt="Product List View" width="250"/>
+
+### Screenshot of the Shopping Cart View
+
+<img src="https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2" alt="Cart View" width="250"/>
+
+### Checkout Process
+
+<img src="https://github.com/user-attachments/assets/d60666d1-1160-4089-8f99-8eae79d1a1aa" alt="Checkout Process" width="250"/>
+
+### Screenshot of the Product Detail View
+
+<img src="https://github.com/user-attachments/assets/d146a867-2610-4a0c-99c6-8319ec3f1168" alt="Product Detail View" width="250"/>
+
+### Screenshot of the Navigation Bar
+
+<img src="https://github.com/user-attachments/assets/4d7e8c78-b72e-4246-8bf6-f1351c79d633" alt="Navigation Bar" width="250"/>
+
+### Cart Abandonment Notification
+
+<img src="https://github.com/user-attachments/assets/875c0e5b-76d4-4456-8a80-60086441a0e3" alt="Cart Abandonment Notification" width="250"/>
+
+### Marketing Notification
+
+<img src="https://github.com/user-attachments/assets/d7103b93-4264-4617-938c-9a640ed58228" alt="Marketing Notification" width="250"/>
+
+### MVVM Structure Diagram
+
+<img src="https://github.com/user-attachments/assets/a45b7ea3-4d3b-440a-90be-5ec111312b35" alt="MVVM Structure Diagram" width="500"/>
+
+### Analysis Pipeline Diagram
+
+<img src="https://github.com/user-attachments/assets/a8d7bb6c-8a87-44e6-a8a6-acdccf085549" alt="Analysis Pipeline Diagram" width="500"/>
+
+### Screenshot of the Analytical Report
+
+<img src="https://github.com/user-attachments/assets/eddcfe7c-c872-4896-bf78-c4ae77b2a1de" alt="Analytical Report 1" width="500"/>
+<img src="https://github.com/user-attachments/assets/05f55fb2-dc0b-41ca-9f7e-2b53a99ee333" alt="Analytical Report 2" width="500"/>
+
+---
+
+## 9. Conclusion
+
+This documentation provides a comprehensive overview of the features and architectural decisions made during Sprint 2 for the Ecostyle application. By implementing these functionalities and utilizing robust architectural patterns like MVVM, we aim to deliver a high-quality, maintainable, and scalable application that meets both user needs and business objectives.
