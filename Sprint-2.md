@@ -464,7 +464,8 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Analytics Pipeline Diagram
 
-![Analytics Pipeline Diagram](path_to_pipeline_diagram.png)
+![Analytics Pipeline Diagram](https://github.com/user-attachments/assets/a8d7bb6c-8a87-44e6-a8a6-acdccf085549)
+
 
 ### Analytics Report Screenshot
 
