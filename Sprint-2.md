@@ -468,7 +468,11 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Analytics Report Screenshot
 
-![Analytics Report](path_to_analytics_report_screenshot.png)
+![Analytics Report](https://github.com/user-attachments/assets/eddcfe7c-c872-4896-bf78-c4ae77b2a1de)
+![Analytics Report](https://github.com/user-attachments/assets/05f55fb2-dc0b-41ca-9f7e-2b53a99ee333)
+
+
+
 
 ---
 
