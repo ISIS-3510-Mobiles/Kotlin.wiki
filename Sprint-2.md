@@ -322,7 +322,3 @@ Please replace the placeholders below with actual images and diagrams.
 ## Conclusion
 
 This documentation provides a comprehensive overview of the features and architectural decisions made during Sprint 2 for the Ecostyle app. By implementing these functionalities and using robust architectural patterns, we aim to deliver a high-quality, maintainable, and scalable application that meets user needs and business goals.
-
----
-
-*Note: Ensure that all placeholders for images and diagrams are replaced with the actual files when adding this documentation to the repository wiki.*
