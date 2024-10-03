@@ -460,7 +460,7 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### MVVM Structure Diagram
 
-![MVVM Structure Diagram](path_to_mvvm_structure_diagram.png)
+![image](https://github.com/user-attachments/assets/a45b7ea3-4d3b-440a-90be-5ec111312b35)
 
 ### Analytics Pipeline Diagram
 
