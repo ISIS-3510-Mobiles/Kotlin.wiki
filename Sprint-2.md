@@ -225,7 +225,7 @@ Our application is built using the **Model-View-ViewModel (MVVM)** architectural
 
 ##### MVVM Structure Diagram
 
-![image](https://github.com/user-attachments/assets/9d52ec36-f32b-4643-af42-72773748bc8e)
+![image](https://github.com/user-attachments/assets/c083d6ad-6eee-4c55-9f9c-5f48e5674c29)
 
 ---
 
