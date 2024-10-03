@@ -300,6 +300,11 @@ Please replace the placeholders below with actual images and diagrams.
 ### Navigation Bar Screenshot
 
 ![image](https://github.com/user-attachments/assets/4d7e8c78-b72e-4246-8bf6-f1351c79d633)
+### Notification of abandonment car
+<img width="366" alt="Captura de pantalla 2024-10-02 a la(s) 11 37 17 p m" src="https://github.com/user-attachments/assets/875c0e5b-76d4-4456-8a80-60086441a0e3">
+
+### Notification of marketing
+
 
 ### High-Level Architecture Diagram
 
