@@ -445,6 +445,10 @@ Please replace the placeholders below with actual images and diagrams.
 
 <img width="366" alt="Cart Abandonment Notification" src="https://github.com/user-attachments/assets/875c0e5b-76d4-4456-8a80-60086441a0e3">
 
+### Notification of marketing
+
+<img width="352" alt="Captura de pantalla 2024-10-02 a la(s) 11 45 23 p m" src="https://github.com/user-attachments/assets/d7103b93-4264-4617-938c-9a640ed58228">
+
 ### High-Level Architecture Diagram
 
 ![High-Level Architecture Diagram](path_to_high_level_architecture_diagram.png)
