@@ -6,100 +6,140 @@ Welcome to the Ecostyle app repository wiki. This document outlines the progress
 
 ## Table of Contents
 
-1. [Business Questions](#business-questions)
+1. [List of Business Questions](#1-list-of-business-questions)
    - [Type and Rationale](#type-and-rationale)
-2. [Implemented Functionalities](#implemented-functionalities)
-3. [Analytics Stack/Pipeline](#analytics-stackpipeline)
-4. [Architecture Description](#architecture-description)
-   - [Architectural Diagrams](#architectural-diagrams)
-   - [Patterns and Tactics](#patterns-and-tactics)
-5. [Rationale for Architectural Design Choices](#rationale-for-architectural-design-choices)
-6. [Placeholders for Images and Diagrams](#placeholders-for-images-and-diagrams)
+2. [Implemented Functionalities](#2-implemented-functionalities)
+   - [Functionality Using a Phone Sensor](#functionality-using-a-phone-sensor)
+   - [Functionality Answering Type 2 Questions](#functionality-answering-type-2-questions)
+   - [Context-Aware Functionality](#context-aware-functionality)
+   - [Smart Feature Functionality](#smart-feature-functionality)
+   - [User Authentication and External Services](#user-authentication-and-external-services)
+3. [Analytics Stack/Pipeline](#3-analytics-stackpipeline)
+4. [Architecture Description](#4-architecture-description)
+   - [Architectural Diagrams, Patterns, and Tactics](#architectural-diagrams-patterns-and-tactics)
+5. [Rationale for Architectural Design Choices](#5-rationale-for-architectural-design-choices)
+6. [Implementation of the Proposed Architectural Design](#6-implementation-of-the-proposed-architectural-design)
+7. [Implementation of Business Questions](#7-implementation-of-business-questions)
+8. [Placeholders for Images and Diagrams](#placeholders-for-images-and-diagrams)
+9. [Conclusion](#conclusion)
 
 ---
 
-## Business Questions
+## 1. List of Business Questions
 
 ### Type and Rationale
 
-We have selected the following Type 2 business questions to implement in this sprint:
+We have selected the following business questions to implement in this sprint:
 
-1. **Which day of the week do users log the most hours on the app?**
+#### **Type 1 Business Question (App's Telemetry):**
 
-   - **Type:** Type 2 (Descriptive Analytics)
-   - **Rationale:** Understanding user engagement patterns helps optimize content delivery and app performance during peak times, enhancing user satisfaction and retention.
+1. **Question:** "Which day of the week do users log the most hours on the app?"
 
-2. **How often do notifications directly lead to a purchase, and what factors influence whether users act on them?**
+   - **Type:** Type 1 (Descriptive Analytics)
+   - **Context:** Knowing when users are most active can help tailor content delivery, feature updates, and promotional activities to times when they are most likely to be seen and interacted with. This simple metric can significantly impact user engagement strategies.
+
+#### **Type 2 Business Questions (Direct User Experience Improvement):**
+
+2. **Question:** "How often do notifications directly lead to a purchase, and what factors influence whether users act on them?"
 
    - **Type:** Type 2 (Diagnostic Analytics)
-   - **Rationale:** Analyzing the effectiveness of notifications allows us to refine marketing strategies, improve conversion rates, and tailor notifications to user preferences.
+   - **Context:** Analyzing the effectiveness of notifications allows us to refine marketing strategies, improve conversion rates, and tailor notifications to user preferences.
+
+3. **Question:** "What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?"
+
+   - **Type:** Type 2 (Diagnostic Analytics)
+   - **Context:** This question focuses on identifying the key pain points within the checkout process that lead to cart abandonment. By understanding which steps are causing users to abandon their purchases, targeted improvements can be made to enhance the overall user experience and increase conversion rates.
+
+4. **Question:** "How important is adding a profile picture for users?"
+
+   - **Type:** Type 2 (Descriptive Analytics)
+   - **Context:** Understanding the importance of profile customization, such as adding a profile picture, can help enhance user engagement and personalization features. This insight allows us to prioritize features that contribute to user satisfaction and retention.
 
 ---
 
-## Implemented Functionalities
+## 2. Implemented Functionalities
 
-In this sprint, we have implemented the following functionalities:
+### Functionality Using a Phone Sensor
 
-1. **User Authentication:**
+**Profile Customization Using Camera Sensor**
 
-   - Users can **register** and **log in** to the app, ensuring secure access to personalized features.
-   - **Technology Used:** Firebase Authentication.
+- **Description:** Users can personalize their profiles by updating their profile pictures using the camera sensor.
+- **Features:**
+  - Capture or select a profile picture using the camera.
+  - Update and save the profile picture.
+- **Technology Used:** Device's camera sensor.
 
-2. **Profile Customization:**
+![Profile View](https://github.com/user-attachments/assets/5cb406f2-0c83-4229-836b-38d0f50773c7)
 
-   - Users can personalize their profiles.
-   - Utilizes the **camera sensor** to set and update profile pictures.
-   - **Features:**
-     - Update personal information (name, bio, etc.).
-     - Capture or select a profile picture using the camera.
+### Functionality Answering Type 2 Questions
 
-3. **Session Duration Tracking:**
+**Cart-Checkout Functionality**
 
-   - Users can view their **session durations**, including the days of the week they are most active.
-   - **Purpose:** Helps users monitor their app usage and promotes responsible engagement.
+- **Description:** Implements telemetry data tracking to analyze user behavior in the checkout process, aiming to reduce cart abandonment rates.
+- **Features:**
+  - Tracks user interactions during checkout.
+  - Identifies points where users abandon the cart.
+- **Purpose:** Provides data to answer the business question about cart abandonment and improve conversion rates.
 
-4. **Location Awareness:**
+![Cart View](https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2)
 
-   - The app detects the **location** where users exit the app using the **location sensor**.
-   - **Context-Aware Feature:** Enhances user experience by providing location-based content and recommendations.
+**Profile Picture Importance**
 
-5. **Implemented Views:**
+- **Description:** Tracks how often users add or update their profile pictures to understand its impact on user engagement.
+- **Features:**
+  - Monitors profile picture updates.
+  - Analyzes correlation with user activity.
+- **Purpose:** Provides data to answer the business question about the importance of profile customization.
 
-   - **Profile View**
-   - **Products List**
-   - **Register**
-   - **Login**
-   - **Shopping Cart**
-   - **Product Detail**
+### Context-Aware Functionality
 
-6. **Navigation Bar:**
+**Location-Based Product Listing**
 
-   - A **navigation bar** has been implemented to facilitate seamless navigation between different views.
+- **Description:** The app utilizes the user's location and browsing data to provide context-aware product recommendations.
+- **Features:**
+  - Organizes products based on proximity to the user's location.
+  - Prioritizes items based on recent browsing history.
+- **Technology Used:** Device's location sensor.
 
-7. **Shopping Cart Functionality:**
+![Products List View](https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23)
 
-   - Users can **add products to a cart**, view cart contents, and proceed to checkout.
-   - **Features:**
-     - Add to cart from product listings or product detail pages.
-     - Update quantities or remove items in the cart.
+### Smart Feature Functionality
 
-8. **Notifications:**
+**Smart Recommendations**
 
-   - The app can **send notifications** after a product is posted or when there are updates.
-   - **Purpose:** Keeps users informed and engaged with new content and offers.
+- **Description:** Generates a list of similar products based on the item the user is currently viewing.
+- **Features:**
+  - Recommends products with similar keywords.
+  - Prioritizes affordable options if similar items are limited.
+- **Purpose:** Enhances the shopping experience by providing tailored recommendations.
+
+### User Authentication and External Services
+
+**User Authentication Using Firebase**
+
+- **Description:** Users can register and log in to the app securely.
+- **Features:**
+  - User registration with email and password.
+  - Secure login functionality.
+- **Technology Used:** Firebase Authentication and Firestore.
+
+**External Services Integration**
+
+- **Description:** The app uses Firebase services for authentication, database, and analytics.
+- **Features:**
+  - Stores user data, product listings, and analytics events.
+  - Utilizes Firebase Cloud Storage for storing images.
+- **External Services:** Firebase Authentication, Firestore, Cloud Storage, and Analytics.
 
 ---
 
-## Analytics Stack/Pipeline
+## 3. Analytics Stack/Pipeline
 
 To answer our business questions, we have designed an analytics pipeline using Firebase events.
 
 ### Overview
 
-- **Data Collection:** User interaction events are collected using **Firebase Analytics**.
-- **Data Storage:** Events are stored in **Firebase Firestore**.
-- **Data Processing:** Events are processed to extract insights related to session durations and notification interactions.
-- **Data Visualization:** Insights are visualized using Firebase's dashboard and custom reports.
+The Ecostyle analytics stack primarily leverages Firebase Analytics to gather, analyze, and report user interactions within the app.
 
 ### Pipeline Steps
 
@@ -107,177 +147,277 @@ To answer our business questions, we have designed an analytics pipeline using F
 
    - **Session Events:** Track when users log in and log out to calculate session durations.
    - **Notification Events:** Track when notifications are sent, received, and interacted with.
+   - **Checkout Events:** Track user interactions during the checkout process.
+   - **Profile Picture Updates:** Track how often users add or update their profile pictures.
 
 2. **Data Storage:**
 
-   - Store event data in **Firebase Firestore** for persistence and query capabilities.
+   - Events are stored in **Firebase Firestore** and **Firebase Analytics**.
 
 3. **Data Processing:**
 
-   - Use Firebase's analytics tools to aggregate data.
+   - Use Firebase's analytics tools to aggregate and process data.
    - Analyze session durations to determine peak activity days.
-   - Evaluate notification effectiveness by correlating notification interactions with purchase events.
+   - Evaluate notification effectiveness by correlating interactions with purchase events.
+   - Identify steps in the checkout process where users abandon their carts.
+   - Assess the importance of profile picture addition by analyzing user engagement metrics.
 
 4. **Reporting:**
 
    - Generate reports and dashboards within Firebase Analytics.
-   - Create custom queries for deeper insights as needed.
+   - Visualize data to extract actionable insights.
 
-### Placeholder for Pipeline Diagram
+### Analytics Pipeline Diagram
 
 ![Analytics Pipeline Diagram](path_to_pipeline_diagram.png)
 
 ---
 
-## Architecture Description
+## 4. Architecture Description
 
-Our solution is built using the **Model-View-ViewModel (MVVM)** architectural pattern, along with the **Repository** design pattern for data management.
+### Architectural Diagrams, Patterns, and Tactics
 
-### Architectural Diagrams
+Our application is built using the **Model-View-ViewModel (MVVM)** architectural pattern, along with the **Repository** design pattern for data management.
 
-#### High-Level Architecture
+#### MVVM Architectural Pattern
+
+1. **Model:**
+
+   - Manages the data and business logic.
+   - Represents data structures and interacts with data sources like Firebase Firestore.
+
+2. **View:**
+
+   - Represents the UI components that display data and capture user input.
+   - Includes screens such as Login, Register, Profile, Products List, etc.
+
+3. **ViewModel:**
+
+   - Acts as an intermediary between the Model and the View.
+   - Handles data presentation and UI logic without holding references to the View.
+
+#### Patterns and Tactics
+
+1. **MVVM Pattern:**
+
+   - **Separation of Concerns:** Decouples UI from business logic.
+   - **Maintainability and Scalability:** Easier to manage and extend the application.
+   - **Testability:** ViewModels can be tested independently.
+
+2. **Repository Pattern:**
+
+   - Provides a centralized API for data access.
+   - Abstracts the data layer, making it easier to swap data sources.
+
+3. **Observer Pattern:**
+
+   - Enables UI components to react to data changes via LiveData or similar mechanisms.
+
+4. **Dependency Injection:**
+
+   - Promotes decoupling by providing dependencies from external sources.
+
+#### Architectural Diagrams
+
+##### High-Level Architecture Diagram
 
 ![High-Level Architecture Diagram](path_to_high_level_architecture_diagram.png)
 
-#### MVVM Structure
+##### MVVM Structure Diagram
 
 ![MVVM Structure Diagram](path_to_mvvm_structure_diagram.png)
 
-### Patterns and Tactics
-
-1. **MVVM Architectural Pattern:**
-
-   - **Model:** Manages the data and business logic.
-     - Contains classes that represent data structures and business logic.
-     - Interacts with data sources such as databases or web services.
-   - **View:** Represents the UI components that display data and capture user input.
-     - Includes activities, fragments, and XML layouts.
-     - Responsible for presenting data to the user and handling user interactions.
-   - **ViewModel:** Acts as an intermediary between the Model and the View, handling data presentation and UI logic.
-     - Exposes data streams that the View can observe.
-     - Does not hold references to Views, promoting decoupling.
-
-2. **Repository Design Pattern:**
-
-   - Provides a consistent API for data access.
-   - Abstracts the underlying data sources (e.g., Firebase Firestore), making it easier to manage data operations and swap data sources if necessary.
-
-3. **Singleton Pattern:**
-
-   - Ensures a class has only one instance and provides a global point of access.
-   - Used for classes that manage shared resources, such as network clients or database connections.
-
-4. **Observer Pattern:**
-
-   - Enables objects (Observers) to be notified when the state of another object (Subject) changes.
-   - Used for updating the UI in response to data changes through LiveData or similar mechanisms.
-
-5. **Dependency Injection:**
-
-   - Allows a class to receive its dependencies from external sources rather than creating them internally.
-   - Promotes decoupling and makes unit testing more manageable.
-
 ---
 
-## Rationale for Architectural Design Choices
+## 5. Rationale for Architectural Design Choices
 
 ### MVVM Pattern
 
-We chose the **Model-View-ViewModel (MVVM)** architectural pattern for several reasons:
+We chose the **MVVM** architectural pattern due to its numerous advantages:
 
 1. **Separation of Concerns:**
 
-   - **Decoupling Components:** MVVM clearly separates the development of the graphical user interface from the business logic and data models.
-   - **Maintainability:** By isolating the View from the Model, changes to the UI have minimal impact on the business logic, and vice versa.
+   - **Decoupling Components:** Allows independent development of UI and business logic.
+   - **Maintainability:** Facilitates easier updates and maintenance.
 
 2. **Enhanced Testability:**
 
-   - **Unit Testing:** ViewModels can be tested independently of the View and Model, allowing for robust unit tests without the need for Android framework dependencies.
-   - **Mocking Dependencies:** With clear separation, mocking dependencies for testing becomes straightforward.
+   - **Unit Testing:** Enables testing of ViewModels without UI dependencies.
+   - **Mocking Dependencies:** Simplifies testing by allowing easy mocking.
 
 3. **Data Binding Support:**
 
-   - **Reactive UI Updates:** MVVM supports data binding, enabling the UI to automatically update when the underlying data changes.
-   - **Reduced Boilerplate Code:** Data binding reduces the need for repetitive code to update the UI, making the codebase cleaner.
+   - **Reactive UI Updates:** Automatically updates the UI when data changes.
+   - **Reduced Boilerplate Code:** Minimizes repetitive code for UI updates.
 
 4. **Scalability:**
 
-   - **Modular Development:** MVVM facilitates adding new features and views with minimal impact on existing code.
-   - **Team Collaboration:** Different team members can work on the Model, ViewModel, and View independently, improving productivity.
+   - **Modular Development:** Supports adding new features with minimal impact.
+   - **Team Collaboration:** Allows different team members to work simultaneously on Models, Views, and ViewModels.
 
-5. **Platform Alignment:**
+5. **Community and Framework Support:**
 
-   - **Android Architecture Components:** MVVM aligns well with Android's architecture components like LiveData and ViewModel classes provided by Google.
-   - **Community Support:** Widely adopted in the Android development community, providing ample resources and libraries.
-
-6. **Reusability:**
-
-   - **Shared Logic:** Business logic in ViewModels can be reused across different Views, reducing code duplication.
-   - **Flexible UI Changes:** The View can be redesigned or replaced without altering the underlying logic.
-
-### Why MVVM is a Good Choice
-
-- **User Experience:**
-  - **Responsive UI:** With data binding and LiveData, the UI remains responsive and reflects the current state of the data in real-time.
-- **Future-Proofing:**
-  - **Ease of Integration:** MVVM's structure makes it easier to integrate new technologies and services as the app evolves.
-- **Best Practices:**
-  - **Industry Standards:** Adhering to widely recognized architectural patterns ensures that the codebase meets industry standards and is easier for new developers to understand.
+   - Aligns with Android Architecture Components and has strong community backing.
 
 ### Repository Pattern
 
-- **Data Abstraction:**
-  - **Clean API:** Provides a clean interface for data operations, hiding the complexities of data sources.
-- **Flexibility:**
-  - **Easy Data Source Swap:** Facilitates switching between local and remote data sources without affecting other layers.
-- **Single Source of Truth:**
-  - **Consistency:** Ensures that all data-related operations go through a central point, maintaining data integrity.
+- **Data Abstraction and Flexibility:**
+
+  - Centralizes data access and allows easy swapping of data sources.
+  - Simplifies data management and promotes code reusability.
 
 ### Firebase Services
 
-- **Real-Time Updates:**
-  - **Dynamic Content:** Firebase Firestore provides real-time data synchronization, essential for dynamic content like product listings.
-- **Authentication and Security:**
-  - **User Management:** Firebase Authentication simplifies user management and secures access to data.
-- **Scalability:**
-  - **Automatic Scaling:** Firebase scales automatically to handle growing user bases and data loads.
+- **Real-Time Data and Scalability:**
+
+  - Provides real-time synchronization of data.
+  - Automatically scales with the application's needs.
+
+- **Comprehensive Suite:**
+
+  - Offers authentication, database, storage, and analytics services.
+  - Reduces development time by handling backend services.
 
 ### Use of Sensors
 
 - **Camera Sensor:**
 
-  - **Enhanced Engagement:** Allows users to personalize their profiles with custom photos, increasing engagement.
-  - **Interactive Features:** Encourages users to interact more deeply with the app's features.
+  - Enhances user engagement through personalized profiles.
 
 - **Location Sensor:**
 
-  - **Context-Aware Content:** Provides features that can tailor content based on the user's location.
-  - **Future Enhancements:** Enables future functionalities like location-based promotions or event notifications.
+  - Enables context-aware features for a tailored user experience.
 
-### Smart Features
+### Smart Features and Notifications
 
-- **Notifications:**
+- **User Engagement:**
 
-  - **User Engagement:** Keeps users informed about new products, promotions, or updates.
-  - **Analytics Insights:** Analyzed to improve engagement strategies and increase conversion rates.
+  - Personalized recommendations and notifications increase user interaction.
+  - Provides data for analyzing user behavior and improving features.
 
-### User Authentication
+### User Authentication and Security
 
-- **Security:**
-  - **Data Protection:** Protects user data and ensures that only authorized users can access certain features.
-- **Personalization:**
-  - **Customized Experience:** Allows users to have personalized experiences and saves their preferences.
+- **Secure Access:**
 
-### External Services
+  - Protects user data and ensures that only authenticated users can access certain features.
 
-- **Backend Integration:**
+- **Personalized Experience:**
 
-  - **Focus on Development:** Using Firebase services offloads backend maintenance, allowing us to focus on app development.
-  - **Reliable Infrastructure:** Provides robust and reliable backend infrastructure.
+  - Allows users to have customized profiles and preferences.
 
 ---
 
-## Placeholders for Images and Diagrams
+## 6. Implementation of the Proposed Architectural Design
+
+This section outlines the components of the MVVM design pattern used in the application, highlighting their roles and responsibilities.
+
+### Views
+
+- **[Profile View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/profile_view.dart):**
+
+  - Manages the user interface for the user's profile.
+  - Allows users to update their profile picture using the camera sensor.
+
+- **[Products List View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/products_list_view.dart):**
+
+  - Displays a list of available products.
+  - Allows users to add products to the cart.
+
+- **[Shopping Cart View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/ecostyle/lib/views/cart_view.dart):**
+
+  - Shows the contents of the user's shopping cart.
+  - Allows users to proceed to checkout.
+
+- **[Product Detail View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/views/detail_view.dart):**
+
+  - Displays detailed information about a selected product.
+  - Provides smart recommendations for similar products.
+
+### ViewModels
+
+- **[Profile ViewModel](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/view_models/profile_view_model.dart):**
+
+  - Handles data presentation and logic for the Profile View.
+  - Interacts with the Model to update user information.
+
+- **[Products List ViewModel](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/view_models/products_list_view_model.dart):**
+
+  - Manages the data for the Products List View.
+  - Retrieves product data from the Repository.
+
+- **[Shopping Cart ViewModel](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/ecostyle/lib/view_models/cart_view_model.dart):**
+
+  - Manages the data and logic for the Shopping Cart View.
+  - Handles adding and removing items from the cart.
+
+- **[Product Detail ViewModel](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/view_models/detail_view_model.dart):**
+
+  - Manages data for the Product Detail View.
+  - Fetches recommendations for similar products.
+
+### Models
+
+- **[Product Model](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/models/product_model.dart):**
+
+  - Represents the data structure for products.
+  - Contains product properties like name, price, description, etc.
+
+- **[User Model](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/models/user_model.dart):**
+
+  - Represents user data.
+  - Contains user properties like name, email, profile picture, etc.
+
+### Repository
+
+- **[Product Repository](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/repositories/product_repository.dart):**
+
+  - Provides data access methods for products.
+  - Abstracts data retrieval from Firebase Firestore.
+
+- **[User Repository](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/repositories/user_repository.dart):**
+
+  - Manages data access for user information.
+  - Handles interactions with Firebase Authentication and Firestore.
+
+---
+
+## 7. Implementation of Business Questions
+
+### Business Question 1: Which day of the week do users log the most hours on the app?
+
+- **Implementation:**
+
+  - **Event Tracking:** Implemented in the [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart).
+  - **Data Collection:** Records login and logout events with timestamps.
+  - **Analysis:** Uses Firebase Analytics to aggregate session durations by day.
+
+### Business Question 2: How often do notifications directly lead to a purchase, and what factors influence whether users act on them?
+
+- **Implementation:**
+
+  - **Notification Tracking:** Implemented in the [Notification Service](https://github.com/ISIS-3510-Mobiles/Flutter/blob/notifications-feature/ecostyle/lib/services/notification_service.dart).
+  - **Event Tracking:** Records when notifications are sent and when users interact with them.
+  - **Purchase Tracking:** Correlates notification interactions with subsequent purchase events.
+
+### Business Question 3: What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?
+
+- **Implementation:**
+
+  - **Checkout Process Tracking:** Implemented in the [Cart View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/ecostyle/lib/views/cart_view.dart).
+  - **Data Collection:** Tracks user interactions during the checkout process.
+  - **Analysis:** Identifies steps where users abandon the cart, enabling targeted improvements.
+
+### Business Question 4: How important is adding a profile picture for users?
+
+- **Implementation:**
+
+  - **Profile Picture Tracking:** Implemented in the [Profile View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/profile_view.dart).
+  - **Data Collection:** Records the frequency of profile picture additions or updates.
+  - **Analysis:** Correlates profile picture updates with user engagement metrics such as session duration and activity frequency.
+
+---
+
+## 8. Placeholders for Images and Diagrams
 
 Please replace the placeholders below with actual images and diagrams.
 
@@ -287,11 +427,11 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Products List View Screenshot
 
-![image](https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23)
+![Products List View](https://github.com/user-attachments/assets/b75c444f-ba8d-44a4-af65-090694310e23)
 
 ### Shopping Cart View Screenshot
 
-![image](https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2)
+![Shopping Cart View](https://github.com/user-attachments/assets/38f78911-2a02-4ff5-84e1-29787a3c03b2)
 
 ### Product Detail View Screenshot
 
@@ -299,12 +439,11 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Navigation Bar Screenshot
 
-![image](https://github.com/user-attachments/assets/4d7e8c78-b72e-4246-8bf6-f1351c79d633)
-### Notification of abandonment car
-<img width="366" alt="Captura de pantalla 2024-10-02 a la(s) 11 37 17 p m" src="https://github.com/user-attachments/assets/875c0e5b-76d4-4456-8a80-60086441a0e3">
+![Navigation Bar](https://github.com/user-attachments/assets/4d7e8c78-b72e-4246-8bf6-f1351c79d633)
 
-### Notification of marketing
+### Notification of Cart Abandonment
 
+<img width="366" alt="Cart Abandonment Notification" src="https://github.com/user-attachments/assets/875c0e5b-76d4-4456-8a80-60086441a0e3">
 
 ### High-Level Architecture Diagram
 
@@ -324,6 +463,10 @@ Please replace the placeholders below with actual images and diagrams.
 
 ---
 
-## Conclusion
+## 9. Conclusion
 
-This documentation provides a comprehensive overview of the features and architectural decisions made during Sprint 2 for the Ecostyle app. By implementing these functionalities and using robust architectural patterns, we aim to deliver a high-quality, maintainable, and scalable application that meets user needs and business goals.
+This documentation provides a comprehensive overview of the features and architectural decisions made during Sprint 2 for the Ecostyle app. By implementing these functionalities and using robust architectural patterns like MVVM, we aim to deliver a high-quality, maintainable, and scalable application that meets user needs and business goals.
+
+---
+
+*Note: Ensure that all placeholders for images and diagrams are replaced with the actual files when adding this documentation to the repository wiki.*
