@@ -439,7 +439,8 @@ Please replace the placeholders below with actual images and diagrams.
 
 ### Product Detail View Screenshot
 
-![Product Detail View](path_to_product_detail_view_screenshot.png)
+![Product Detail View](https://github.com/user-attachments/assets/d146a867-2610-4a0c-99c6-8319ec3f1168)
+
 
 ### Navigation Bar Screenshot
 
