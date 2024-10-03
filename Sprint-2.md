@@ -454,9 +454,6 @@ Please replace the placeholders below with actual images and diagrams.
 
 <img width="352" alt="Captura de pantalla 2024-10-02 a la(s) 11 45 23 p m" src="https://github.com/user-attachments/assets/d7103b93-4264-4617-938c-9a640ed58228">
 
-### High-Level Architecture Diagram
-
-![High-Level Architecture Diagram](path_to_high_level_architecture_diagram.png)
 
 ### MVVM Structure Diagram
 
@@ -481,6 +478,3 @@ Please replace the placeholders below with actual images and diagrams.
 
 This documentation provides a comprehensive overview of the features and architectural decisions made during Sprint 2 for the Ecostyle app. By implementing these functionalities and using robust architectural patterns like MVVM, we aim to deliver a high-quality, maintainable, and scalable application that meets user needs and business goals.
 
----
-
-*Note: Ensure that all placeholders for images and diagrams are replaced with the actual files when adding this documentation to the repository wiki.*
