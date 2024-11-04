@@ -46,7 +46,7 @@ Proper error handling prevents crashes and ensures that the app can gracefully h
 
 By caching data locally and handling connectivity issues gracefully, we ensure that users have a positive experience regardless of network conditions.
 
-Performance Optimization:
+#### **Performance Optimization:** 
 
 Fetching data from the local database is faster than network requests, improving app responsiveness.
 
