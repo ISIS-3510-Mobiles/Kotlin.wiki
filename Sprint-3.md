@@ -39,3 +39,25 @@ Proper error handling prevents crashes and ensures that the app can gracefully h
 * Connectivity Restoration After Being Offline
 
 * Network Errors During Data Fetching
+
+### **Argumentation of Choices:** 
+
+#### **Prioritizing User Experience:** 
+
+By caching data locally and handling connectivity issues gracefully, we ensure that users have a positive experience regardless of network conditions.
+
+Performance Optimization:
+
+Fetching data from the local database is faster than network requests, improving app responsiveness.
+
+#### **Reliability and Robustness:** 
+
+Implementing error handling and fallback mechanisms makes the app more reliable and less prone to crashes.
+
+#### **Scalability:** 
+
+Using Room and coroutines allows for efficient data management and can handle larger datasets as the app grows.
+
+#### **Maintainability:** 
+
+The use of modern development practices (e.g., MVVM architecture, coroutines) makes the codebase easier to maintain and extend.
