@@ -4,10 +4,10 @@
 
 This sprint focused on enhancing the app's performance and user experience by addressing key requirements and implementing Business Questions (BQs) aimed at improving user engagement. The main areas of improvement were:
 
-- **Multithreading Strategy**: Applied within the repository and cart functionalities to optimize response times, enabling faster and more efficient interactions, especially when managing items in the cart.
-- **Local Storage Strategy**: Implemented to support both cart and sale form data. This ensures that if users lose internet connectivity, their cart updates or information entered in the sale form are saved locally and synced once connectivity is restored, avoiding data loss and ensuring continuity.
-- **Connectivity Strategy**: Integrated connectivity checks to enhance app reliability. Users are prevented from modifying the cart, proceeding with payments, or publishing items for sale when there is no internet connection. However, any information entered into the cart or sale form is stored locally, allowing users to continue working seamlessly until the connection is restored.
-- **Implementation of Business Questions (BQs)**: Focused on simplifying the process for users to add items to the catalog and assessing the importance of profile customization. Streamlined forms and profile customization features were implemented to enhance user experience and engagement.
+- **Multithreading Strategy**: Applied within the repository and cart functionalities to optimize response times, enabling faster and more efficient interactions, particularly when managing items in the cart.
+- **Local Storage Strategy**: Implemented to support cart data, sale form data, and user session data. This ensures that if users lose internet connectivity, their cart updates or information entered in the sale form are saved locally and synced once connectivity is restored, avoiding data loss and ensuring continuity.
+- **Connectivity Strategy**: Integrated connectivity checks to enhance app reliability. Users are prevented from modifying the cart, proceeding with payments, publishing items for sale, or attempting to log in or register when there is no internet connection. However, any information entered is stored locally, allowing users to continue working seamlessly until the connection is restored.
+- **Implementation of Business Questions (BQs)**: Focused on enhancing user engagement through features like favoriting products, simplifying the item listing process, and analyzing product resale values to optimize the catalog.
 
 These implementations fulfill the sprint requirements for multithreading, local storage, and connectivity strategies, enhancing the overall usability and resilience of the app in both online and offline scenarios.
 
@@ -22,7 +22,7 @@ In Sprint 3, our team concentrated on enhancing the features from Sprint 2, part
 During the oral exam, we received crucial feedback emphasizing the need for robust validation on user inputs in the text fields within the login, register, profile views, and product listing forms. The main points were:
 
 - **Implement input limitations** to prevent invalid data entries, such as names containing only spaces or other inappropriate formats.
-- **Enhance validation in forms** like the product listing form to ensure data integrity.
+- **Enhance validation in forms** like the product listing and payment forms to ensure data integrity.
 
 ### Features Implemented
 
@@ -427,6 +427,7 @@ publishButton.setOnClickListener {
 
 - **Cart Data**: Changes made to the cart while offline are not permitted to prevent data inconsistencies.
 - **Sale Form Data**: Information entered into the sale form is stored locally, allowing users to continue working and sync their data once the connection is restored.
+- **User Session Data**: Stored locally to improve session reliability.
 
 ### User Feedback
 
@@ -436,44 +437,40 @@ Appropriate messages are displayed to inform users about connectivity issues, en
 
 ## 4. Business Questions
 
-### Business Question 1: "How important is it for users to customize the profile?"
+### Business Question 1: "Which products have the most likes?"
 
-- **Type**: Type 2 (Direct User Experience Improvement)
-- **Context**: Personalizing profiles with features like profile photos enhances user engagement and fosters a sense of community and trust within the app.
+- **Type**: Type 2 (User Engagement Analysis)
+- **Contributor**: **Felipe Rueda**
+- **Context**: Understanding product popularity can help in promoting popular items and enhancing user engagement.
 
 #### Implementation
 
-Users can upload a profile photo via camera or gallery. This feature encourages personalization and aligns with our goal to create a connected community.
-
+- **Favorite Feature**: Users can mark products as "Favorite," enhancing user engagement and ease of access to preferred items.
+- **Local Storage Implementation**: Stored product IDs for favorites locally, ensuring continuity between sessions.
+  
 ```kotlin
-fun changeProfileImage() {
-    // Option to select image from camera or gallery
-    val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-    startActivityForResult(intent, IMAGE_PICK_CODE)
-}
-
-// Handling the selected image
-override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-    if (requestCode == IMAGE_PICK_CODE && resultCode == Activity.RESULT_OK) {
-        val imageUri = data?.data
-        // Upload image to Firebase Storage and update Firestore
-        uploadProfileImage(imageUri)
-    }
+// Storing favorite product IDs locally
+fun saveFavoriteProduct(productId: String) {
+    val sharedPreferences = context.getSharedPreferences("Favorites", Context.MODE_PRIVATE)
+    val favorites = sharedPreferences.getStringSet("favoriteProducts", mutableSetOf()) ?: mutableSetOf()
+    favorites.add(productId)
+    sharedPreferences.edit().putStringSet("favoriteProducts", favorites).apply()
 }
 ```
 
-![Profile Image Upload Screenshot](images/profile_image_upload.png)
+- **Product Popularity Insights**: Implemented a feature that tracks the number of likes each product receives.
 
 #### Analysis
 
-By tracking the adoption rate of profile customization and its correlation with user engagement metrics, we aim to assess the feature's impact on enhancing user experience.
+By tracking the number of favorites, we can determine which products are most liked, providing insights into user preferences and aiding in inventory and marketing decisions.
 
 ---
 
 ### Business Question 2: "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
 
 - **Type**: Type 2 (Direct User Experience Improvement)
-- **Context**: This question seeks to enhance the user experience on EcoStyle by making the listing process intuitive and quick, encouraging more user engagement and a richer catalog.
+- **Contributor**: **Lina Ojeda**
+- **Context**: Simplifying the listing process encourages more users to add items to the catalog, enriching the marketplace.
 
 #### Implementation
 
@@ -485,25 +482,49 @@ To address this, we implemented a streamlined form in the `PublishItemFragment`,
 
 ```kotlin
 // Save form data locally
-private fun saveDataLocally() {
+private fun saveDataLocally(
+    name: String, price: String, description: String, ecoFriendly: Boolean,
+    quantity: String, brand: String, initialPrice: String
+) {
     val sharedPreferences = requireContext().getSharedPreferences("PublishData", Context.MODE_PRIVATE)
     val editor = sharedPreferences.edit()
-    editor.putString("name", nameEditText.text.toString())
+    editor.putString("name", name)
     // Save other form fields similarly
     editor.apply()
-}
-
-// Load form data when the fragment is opened
-private fun loadFormData() {
-    val sharedPreferences = requireContext().getSharedPreferences("PublishData", Context.MODE_PRIVATE)
-    nameEditText.setText(sharedPreferences.getString("name", ""))
-    // Load other form fields similarly
 }
 ```
 
 #### Analysis
 
 By simplifying the listing process and ensuring data integrity through validations, we aim to encourage more users to add items to the catalog, enriching the marketplace and enhancing overall user satisfaction.
+
+---
+
+### Business Question 3: "What types of clothing or brands have the highest resale value on our platform?"
+
+- **Type**: Type 4 (Data-Driven Insights for Strategic Decisions)
+- **Contributor**: **Andrés Galvis**
+- **Context**: Identifying high resale value items helps in optimizing the catalog and guiding sellers on profitable listings.
+
+#### Implementation
+
+- **Data Collection**: Implemented tracking of sold items, including their types, brands, and sale prices.
+- **Analysis Tools**: Developed backend processes to analyze the collected data to determine which brands or types of clothing have the highest resale value.
+
+```kotlin
+// Example of data structure for sold items
+data class SoldItem(
+    val productId: String,
+    val brand: String,
+    val category: String,
+    val salePrice: Double,
+    val originalPrice: Double
+)
+```
+
+#### Analysis
+
+By analyzing the resale values, we can provide recommendations to sellers on what items are in demand, and adjust the platform's focus to cater to popular brands or categories, enhancing profitability for both the platform and the users.
 
 ---
 
@@ -588,32 +609,20 @@ private fun saveDataLocally(
     val sharedPreferences = requireContext().getSharedPreferences("PublishData", Context.MODE_PRIVATE)
     val editor = sharedPreferences.edit()
     editor.putString("name", name)
-    editor.putString("price", price)
-    editor.putString("description", description)
-    editor.putBoolean("ecoFriendly", ecoFriendly)
-    editor.putString("quantity", quantity)
-    editor.putString("brand", brand)
-    editor.putString("initialPrice", initialPrice)
-
-    // Save image URI if available
-    if (this::productImageUri.isInitialized) {
-        val file = File(requireContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES), "saved_image.jpg")
-        val fos = FileOutputStream(file)
-        val bitmap = MediaStore.Images.Media.getBitmap(requireContext().contentResolver, productImageUri)
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos)
-        fos.flush()
-        fos.close()
-        editor.putString("imageUri", Uri.fromFile(file).toString())
-    }
-
+    // Save other form fields similarly
     editor.apply()
 }
+```
 
-// Load form data
-private fun loadFormData() {
-    val sharedPreferences = requireContext().getSharedPreferences("PublishData", Context.MODE_PRIVATE)
-    nameEditText.setText(sharedPreferences.getString("name", ""))
-    // Load other fields similarly
+### User Session Data Persistence
+
+- **SharedPreferences**: Stored user session data, such as registration token and email, to improve session reliability.
+
+```kotlin
+// Save user session data
+fun saveUserSession(email: String, token: String) {
+    val sharedPreferences = context.getSharedPreferences("UserSession", Context.MODE_PRIVATE)
+    sharedPreferences.edit().putString("email", email).putString("token", token).apply()
 }
 ```
 
@@ -690,19 +699,22 @@ fun updateUserData(name: String, phone: String, address: String, profileImageUrl
 Our team collaborated using version control systems and regular meetings to distribute tasks effectively:
 
 - **Felipe Rueda**:
-  - Implemented input validation enhancements in login, registration, and payment forms.
-  - Integrated connectivity solutions in the login, registration, and cart views.
-  - Worked on caching strategies in the login activity.
+  - Implemented the **Favorite Feature**, allowing users to mark products as favorites.
+  - Developed the **Product Popularity Insights** feature to answer the business question "Which products have the most likes?"
+  - Implemented **Local Storage** for favorites and user session data.
+  - Integrated **Offline Detection** in authentication views, preventing login or registration attempts without internet connectivity.
 
 - **Lina Ojeda**:
-  - Developed the multithreading implementation in the repository and cart functionalities.
-  - Implemented local storage solutions for cart and sale form data.
-  - Enhanced the checkout process with connectivity checks.
+  - Addressed the business question "Are there pain points in adding items to the catalog...?"
+  - Developed the **Multithreading Implementation** in the repository and cart functionalities.
+  - Implemented **Local Storage Solutions** for cart and sale form data.
+  - Enhanced the **Checkout Process** with connectivity checks and validations.
 
 - **Andrés Galvis**:
-  - Handled profile customization features, allowing users to upload profile photos.
-  - Worked on caching strategies in the profile activity.
-  - Addressed the Business Question by simplifying the item listing process and implementing validations.
+  - Addressed the business question "What types of clothing or brands have the highest resale value on our platform?"
+  - Handled **Profile Customization Features**, allowing users to upload profile photos.
+  - Worked on **Caching Strategies** in the profile activity.
+  - Implemented data collection and analysis tools to provide insights into product resale values.
 
 We used GitHub for code sharing and issue tracking, ensuring seamless integration of each member's contributions.
 
@@ -726,25 +738,34 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 - **Input Validation Enhancements**: Strengthened validation for email, password, name, address, phone number, product listing forms, and payment forms.
 - **Connectivity Solutions**: Added checks and error handling for network connectivity issues in login, registration, cart, checkout, and publish item functionalities.
 - **Profile Customization**: Enabled users to upload profile photos via camera or gallery.
+- **Favorite Feature**: Users can mark products as "Favorite," enhancing user engagement.
+- **Product Popularity Insights**: Implemented tracking of product likes to identify popular items.
 - **Multithreading**: Applied in repository and cart functionalities to improve performance.
-- **Local Storage**: Implemented for cart and sale form data to ensure data persistence.
+- **Local Storage**: Implemented for cart data, sale form data, favorites, and user session data to ensure data persistence.
 - **Caching Strategy**: Utilized in login and profile activities for managing user data.
 
 ### b. Business Questions for This Sprint with Pipeline
 
-#### Business Question 1: "How important is it for users to customize the profile?"
+#### Business Question 1: "Which products have the most likes?"
 
-- **Type**: Type 2 (Direct User Experience Improvement)
-- **Implementation**: Enabled users to personalize their profiles by uploading photos, with engagement metrics tracked to assess the feature's impact.
+- **Type**: Type 2 (User Engagement Analysis)
+- **Implementation**: Enabled users to favorite products, tracked likes to provide insights into popular items.
 
-![Profile Customization Diagram](images/profile_customization_diagram.png)
+![Product Popularity Diagram](images/product_popularity_diagram.png)
 
 #### Business Question 2: "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
 
 - **Type**: Type 2 (Direct User Experience Improvement)
-- **Implementation**: A streamlined form was implemented in the `PublishItemFragment`, with field validations and local storage for data persistence, enhancing the ease of listing new items.
+- **Implementation**: Streamlined the item listing process with a user-friendly form, validations, and local storage for data persistence.
 
 ![Publish Item Form Screenshot](images/publish_item_form.png)
+
+#### Business Question 3: "What types of clothing or brands have the highest resale value on our platform?"
+
+- **Type**: Type 4 (Data-Driven Insights for Strategic Decisions)
+- **Implementation**: Collected and analyzed data on sold items to identify high resale value brands and categories.
+
+![Resale Value Analysis Diagram](images/resale_value_analysis_diagram.png)
 
 ### c. Eventual Connectivity
 
@@ -753,10 +774,11 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 - **Change Password View**: Integrated connectivity checks to ensure password changes occur only with a stable internet connection.
 - **Cart and Checkout Features**: Implemented connectivity checks to prevent cart modifications and checkout processes when offline, providing user feedback and saving data locally where appropriate.
 - **Publish Item Feature**: Added connectivity checks to prevent publishing items without internet access, saving form data locally to prevent loss.
+- **Authentication Views**: Enabled the app to recognize lack of internet connectivity, preventing login or registration attempts offline.
 
 ### d. Local Storage
 
-- **SharedPreferences**: Used to store cart status, item counts, and sale form data locally, ensuring data persistence during connectivity issues.
+- **SharedPreferences**: Used to store cart status, item counts, sale form data, favorites, and user session data locally, ensuring data persistence during connectivity issues.
 
 ### e. Multithreading
 
@@ -766,3 +788,8 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 
 - **SharedPreferences**: Implemented caching in login and profile activities to enhance data retrieval speed and improve user experience.
 
+---
+
+This wiki incorporates the functionalities implemented by Felipe, Lina, and Andrés, structured appropriately for our Kotlin-based project. Code snippets and images have been included to illustrate the implementations in our GitHub repository.
+
+Feel free to replace the placeholder image paths with actual paths where the images are stored in your repository, and add any additional details pertinent to your project.
