@@ -5,7 +5,8 @@
 
 ### **Choice:**
 
-### **Choice:** We integrated Room, an SQLite object mapping library, for local data persistence to cache product data.
+### **Choice:** 
+We integrated Room, an SQLite object mapping library, for local data persistence to cache product data.
 
 ### **Justification:** Room provides a robust and efficient way to store structured data locally. By caching products locally, the app can retrieve and display product information even when the device is offline or experiencing connectivity issues. This choice enhances app performance, reduces network calls, and provides a better user experience.
 
