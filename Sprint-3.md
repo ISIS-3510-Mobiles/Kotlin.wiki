@@ -1,63 +1,83 @@
+## Sprint 3 Wiki
 
-# 1. Design solutions with eventual connectivity strategies and argue your choices. You must describe which eventual connectivity scenarios are you going to manage. Moreover, you should describe your eventual connectivity scenarios and show how the app behaves on them. 
+### Sprint Implementation Summary
 
-## **Home Page Products**
+This sprint focused on the following key requirements:
 
-### **Choice:**
+- *Multithreading Strategy*: Applied multithreading within repository and cart functionalities, enhancing response times and making interactions smoother, especially when handling cart items.
+- *Local Storage Strategy*: Implemented local storage for cart and sale form data, ensuring any changes made offline are saved locally and synchronized once connectivity is restored.
+- *Connectivity Strategy*: Integrated checks to maintain app reliability; users are prevented from making transactions or catalog updates without an internet connection, but offline entries are stored locally and updated automatically upon reconnection.
+- *Business Question (BQ) Implementation*: Simplified the item listing process in response to user needs. A streamlined form minimizes the effort required to add items, aiming to increase the number of listings and improve user satisfaction.
 
-### **Choice:** 
-We integrated Room, an SQLite object mapping library, for local data persistence to cache product data.
+---
 
-### **Justification:** 
-Room provides a robust and efficient way to store structured data locally. By caching products locally, the app can retrieve and display product information even when the device is offline or experiencing connectivity issues. This choice enhances app performance, reduces network calls, and provides a better user experience.
+### Team Contributions
 
-### **Choice:**  
-We utilized Kotlin coroutines to handle asynchronous operations, such as network requests and database access.
+#### Felipe Rueda’s Contributions
 
-### **Justification:** 
-Coroutines simplify asynchronous programming by allowing us to write code in a sequential manner while performing non-blocking operations. This ensures that network and database operations do not block the main thread, keeping the app responsive. Coroutines also integrate well with Room and Firebase, providing a clean and maintainable codebase.
+1. *Favorite Feature*: Users can now mark products as "Favorite," enhancing user engagement and ease of access to preferred items.
+2. *Product Popularity Insights*: Implemented a feature that answers the question, "Which products have the most likes?" This provides users with a view of popular items.
+3. *Local Storage Implementation*:
+   - Stored product IDs for favorites locally, ensuring continuity between sessions.
+   - Saved user session data (registration token and email), improving session reliability.
+4. *Offline Detection for Authentication*:
+   - Enabled the app to recognize lack of internet connectivity in registration and login views.
+   - Users are notified about connection issues, preventing attempts to register or log in offline.
 
-### **Choice:**  
-The app attempts to fetch data from the local cache first before reaching out to Firebase.
+#### Lina Ojeda’s Contributions
 
-### **Justification:** 
-Fetching from the cache first minimizes network usage and speeds up data retrieval. If the cache is empty (e.g., on first app launch) or outdated, the app fetches data from Firebase and updates the cache. This strategy ensures that users have access to data even without connectivity and that they receive the most recent data when possible.
+1. *Item Catalog Optimization*:
+   - Addressed the question, "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
+   - Focused on simplifying the item listing process, enhancing user experience by reducing friction and enabling a more accessible form for uploading items.
 
-### **Choice:** 
-Implemented robust error handling in repository methods to catch exceptions during network requests and database operations.
+#### Andrés Galvis’s Contributions
 
-### **Justification:** 
-Proper error handling prevents crashes and ensures that the app can gracefully handle connectivity issues. By catching exceptions and providing fallback mechanisms (like using cached data), the app maintains functionality and provides feedback to the user when necessary.
+1. *Caching Strategy Implementation*:
+   - Answered the question, "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?" by optimizing data retrieval and reducing loading times.
+   - Implemented a caching solution to reduce the time needed for item data to load, thereby enhancing user engagement and increasing efficiency.
 
-### **Eventual Connectivity Scenarios Managed:** 
-* First-Time Use Without Connectivity
+---
 
-* Offline Access After Data Has Been Cached
+### Key Functionalities
 
-* Intermittent Connectivity
+#### Multithreading Strategy
 
-* Connectivity Restoration After Being Offline
+A multithreading approach was implemented within the repository and cart functionalities. This optimization allows for faster responses and smoother handling of user interactions, notably in the cart module.
 
-* Network Errors During Data Fetching
+#### Local Storage Strategy
 
-### **Argumentation of Choices:** 
+Data persistence has been established through local storage, allowing users to keep modifications in the cart or sale form, even without an internet connection. Once connectivity is restored, the saved data synchronizes, ensuring that no information is lost.
 
-#### **Prioritizing User Experience:** 
+#### Connectivity Strategy
 
-By caching data locally and handling connectivity issues gracefully, we ensure that users have a positive experience regardless of network conditions.
+Connectivity checks have been incorporated into the app’s critical functions. If the user lacks an internet connection, they are prevented from:
+- Modifying items in the cart,
+- Proceeding with payments,
+- Publishing new listings.
 
-#### **Performance Optimization:** 
+However, all data entered locally will sync once the connection is restored.
 
-Fetching data from the local database is faster than network requests, improving app responsiveness.
+#### Business Question (BQ) – Catalog Listing
 
-#### **Reliability and Robustness:** 
+*Question*: "How can we make it easier for users to add items to the catalog?"
 
-Implementing error handling and fallback mechanisms makes the app more reliable and less prone to crashes.
+*Type*: Type 2 (Direct User Experience Improvement)
 
-#### **Scalability:** 
+*Implementation*:
+To improve the catalog listing experience, a streamlined and user-friendly form was created. This solution allows users to add items effortlessly, promoting a diverse and growing catalog while enhancing user satisfaction.
 
-Using Room and coroutines allows for efficient data management and can handle larger datasets as the app grows.
+---
 
-#### **Maintainability:** 
+### Image & Video Documentation
 
-The use of modern development practices (e.g., MVVM architecture, coroutines) makes the codebase easier to maintain and extend.
+Place images or videos demonstrating each feature, labeled as follows for easy reference:
+
+- *Favorite Feature*: [Insert Image/Video]
+- *Product Popularity Insights*: [Insert Image/Video]
+- *Local Storage Implementation*: [Insert Image/Video]
+- *Offline Detection for Authentication*: [Insert Image/Video]
+- *Item Catalog Optimization*: [Insert Image/Video]
+- *Caching Strategy*: [Insert Image/Video]
+- *Multithreading Execution*: [Insert Image/Video]
+- *Connectivity Checks in Key Areas*: [Insert Image/Video]
+- *Business Question Impact on Catalog*: [Insert Image/Video]
