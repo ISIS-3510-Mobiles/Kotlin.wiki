@@ -28,3 +28,14 @@ Implemented robust error handling in repository methods to catch exceptions duri
 
 ### **Justification:** 
 Proper error handling prevents crashes and ensures that the app can gracefully handle connectivity issues. By catching exceptions and providing fallback mechanisms (like using cached data), the app maintains functionality and provides feedback to the user when necessary.
+
+### **Eventual Connectivity Scenarios Managed:** 
+* First-Time Use Without Connectivity
+
+* Offline Access After Data Has Been Cached
+
+* Intermittent Connectivity
+
+* Connectivity Restoration After Being Offline
+
+* Network Errors During Data Fetching
