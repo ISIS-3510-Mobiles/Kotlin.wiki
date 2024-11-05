@@ -437,16 +437,16 @@ Appropriate messages are displayed to inform users about connectivity issues, en
 ### Proximity Filter and Location Caching
 We introduced connectivity checks and implemented a fallback mechanism that leverages the last known location when the app is offline. The hasInternetConnection() method in ListFragment determines whether the device has network access.
 
-###Online Mode:
+### Online Mode:
 When the app is online, it retrieves the user’s real-time location using the device's GPS and applies this location to filter products by proximity. The retrieved location is saved locally using saveLastKnownLocation() in ProductViewModel to ensure it can be reused in the future when offline.
 
-###Offline Mode:
+### Offline Mode:
 When the app is offline, it falls back to the cached location saved from previous online sessions. The getUserLocation() method in ListFragment first checks for network availability. If no internet is detected, the app retrieves the last known location via getCachedLocation() in ProductViewModel and uses it to apply proximity filters, ensuring functionality even without internet. If no cached location is available, the app informs the user with an appropriate message.
 
-###Data Caching and Persistence:
+### Data Caching and Persistence:
 User location is stored in shared preferences, allowing the app to persist location data across sessions. This strategy ensures that product filtering by proximity remains functional regardless of network conditions. When a network connection is restored, the app reverts to using live location data.
 
-###User Feedback:
+### User Feedback:
 Clear feedback is provided to the user during offline scenarios. Messages such as "You are offline. Using last known location" help inform the user of the app's state, ensuring transparency and improving the overall user experience.
 
 ---
