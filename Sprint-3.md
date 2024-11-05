@@ -506,10 +506,13 @@ By tracking the number of favorites, we can determine which products are most li
 
 ### Business Question 2: "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
 
-<img width="371" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 37 p m" src="https://github.com/user-attachments/assets/952a4151-09d6-462b-aafc-26af4651d047">
-<img width="365" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 32 p m" src="https://github.com/user-attachments/assets/f30fdd9c-6b53-425e-a022-7c7e3c4097f1">
-<img width="360" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 52 p m" src="https://github.com/user-attachments/assets/fa3e00a5-2171-4262-8d17-47c25295e69d">
-<img width="345" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 32 p m" src="https://github.com/user-attachments/assets/73c74cec-928d-42e1-8a8d-8fd5a056620b">
+
+<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 32 p m" src="https://github.com/user-attachments/assets/73c74cec-928d-42e1-8a8d-8fd5a056620b">
+
+<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 37 p m" src="https://github.com/user-attachments/assets/952a4151-09d6-462b-aafc-26af4651d047">
+<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 32 p m" src="https://github.com/user-attachments/assets/f30fdd9c-6b53-425e-a022-7c7e3c4097f1">
+<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 52 p m" src="https://github.com/user-attachments/assets/fa3e00a5-2171-4262-8d17-47c25295e69d">
+
 
 
 - **Type**: Type 2 (Direct User Experience Improvement)
