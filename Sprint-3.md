@@ -28,24 +28,31 @@ During the oral exam, we received crucial feedback emphasizing the need for robu
 
 To address this feedback, we strengthened the validation logic for user inputs in the following areas:
 
+![Register Validation Screenshot](https://github.com/user-attachments/assets/1034461d-41a3-4523-add6-3ba7c9e4fad0)
+
+![Authentication Validation Screenshot ](https://github.com/user-attachments/assets/43026bac-fd04-4a83-9a26-a7f18b75bd49)
+
+
 #### 1. Email Validation
 
 - **Enhancement**: Implemented regex patterns to ensure the email format is valid and does not contain spaces.
 - **Error Message**: "Invalid email format. Please enter a valid email address."
 
 ```kotlin
-fun validateEmail(email: String): Boolean {
-    val emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$".toRegex()
-    return if (!emailRegex.matches(email) || email.contains(' ')) {
-        showError("Invalid email format. Please enter a valid email address.")
-        false
-    } else {
-        true
+    private fun validateEmail(email: String, editText: EditText, errorTextView: TextView): Boolean {
+        return if (!email.contains("@") || !email.contains(".")) {
+            editText.setTextColor(ContextCompat.getColor(this, android.R.color.holo_red_dark))
+            errorTextView.visibility = View.VISIBLE
+            errorTextView.text = "Invalid email. Please include '@' and a domain (e.g., '.com')"
+            false
+        } else {
+            editText.setTextColor(ContextCompat.getColor(this, R.color.black))
+            errorTextView.visibility = View.GONE
+            true
+        }
     }
-}
 ```
 
-![Email Validation Screenshot](images/email_validation.png)
 
 #### 2. Password Validation
 
@@ -53,18 +60,20 @@ fun validateEmail(email: String): Boolean {
 - **Error Message**: "Password must be at least 8 characters long and include uppercase, lowercase, a digit, and a special character without spaces."
 
 ```kotlin
-fun validatePassword(password: String): Boolean {
-    val passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#\$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$".toRegex()
-    return if (!passwordRegex.matches(password) || password.contains(' ')) {
-        showError("Password must be at least 8 characters long and include uppercase, lowercase, a digit, and a special character without spaces.")
-        false
-    } else {
-        true
+    private fun validatePassword(password: String, editText: EditText, errorTextView: TextView): Boolean {
+        return if (password.length < 7) {
+            editText.setTextColor(ContextCompat.getColor(this, android.R.color.holo_red_dark))
+            errorTextView.visibility = View.VISIBLE
+            errorTextView.text = "Password must be at least 7 characters long"
+            false
+        } else {
+            editText.setTextColor(ContextCompat.getColor(this, R.color.black))
+            errorTextView.visibility = View.GONE
+            true
+        }
     }
-}
 ```
 
-![Password Validation Screenshot](images/password_validation.png)
 
 #### 3. Name Validation
 
@@ -72,18 +81,19 @@ fun validatePassword(password: String): Boolean {
 - **Error Message**: "Name should only contain letters and spaces, and be between 2 and 50 characters."
 
 ```kotlin
-fun validateName(name: String): Boolean {
-    val nameRegex = "^[A-Za-z\\s]{2,50}$".toRegex()
-    return if (!nameRegex.matches(name.trim())) {
-        showError("Name should only contain letters and spaces, and be between 2 and 50 characters.")
-        false
-    } else {
-        true
+    private fun validateName(name: String, editText: EditText, errorTextView: TextView): Boolean {
+        return if (name.length < 3) {
+            editText.setTextColor(ContextCompat.getColor(this, android.R.color.holo_red_dark))
+            errorTextView.visibility = View.VISIBLE
+            errorTextView.text = "Name must be at least 3 characters long"
+            false
+        } else {
+            editText.setTextColor(ContextCompat.getColor(this, R.color.black))
+            errorTextView.visibility = View.GONE
+            true
+        }
     }
-}
 ```
-
-![Name Validation Screenshot](images/name_validation.png)
 
 #### 4. Address Validation
 
@@ -91,19 +101,19 @@ fun validateName(name: String): Boolean {
 - **Error Message**: "Address must be between 5 and 100 characters and not contain only numbers."
 
 ```kotlin
-fun validateAddress(address: String): Boolean {
-    val addressRegex = "^[A-Za-z0-9\\s,.-]{5,100}$".toRegex()
-    val numbersOnlyRegex = "^\\d+$".toRegex()
-    return if (!addressRegex.matches(address) || numbersOnlyRegex.matches(address)) {
-        showError("Address must be between 5 and 100 characters and not contain only numbers.")
-        false
-    } else {
-        true
+    private fun validateAddress(address: String, editText: EditText, errorTextView: TextView): Boolean {
+        return if (address.isEmpty() || address.length < 5) {
+            editText.setTextColor(ContextCompat.getColor(this, android.R.color.holo_red_dark))
+            errorTextView.visibility = View.VISIBLE
+            errorTextView.text = "Address must be at least 5 characters long"
+            false
+        } else {
+            editText.setTextColor(ContextCompat.getColor(this, R.color.black))
+            errorTextView.visibility = View.GONE
+            true
+        }
     }
-}
 ```
-
-![Address Validation Screenshot](images/address_validation.png)
 
 #### 5. Phone Number Validation
 
@@ -111,18 +121,19 @@ fun validateAddress(address: String): Boolean {
 - **Error Message**: "Phone number should be 10 digits long and cannot start with 0."
 
 ```kotlin
-fun validatePhoneNumber(phoneNumber: String): Boolean {
-    val phoneRegex = "^[1-9][0-9]{9}$".toRegex()
-    return if (!phoneRegex.matches(phoneNumber)) {
-        showError("Phone number should be 10 digits long and cannot start with 0.")
-        false
-    } else {
-        true
+    private fun validatePhoneNumber(number: String, editText: EditText, errorTextView: TextView): Boolean {
+        return if (number.isEmpty() || number.length < 10 || !number.all { it.isDigit() }) {
+            editText.setTextColor(ContextCompat.getColor(this, android.R.color.holo_red_dark))
+            errorTextView.visibility = View.VISIBLE
+            errorTextView.text = "Please enter a valid 10-digit phone number"
+            false
+        } else {
+            editText.setTextColor(ContextCompat.getColor(this, R.color.black))
+            errorTextView.visibility = View.GONE
+            true
+        }
     }
-}
 ```
-
-![Phone Number Validation Screenshot](images/phone_validation.png)
 
 #### 6. Product Listing Form Validations
 
@@ -329,52 +340,28 @@ Connectivity checks were integrated to prevent errors during network disruptions
 - **Implementation**: If no network connection is detected, the app displays a message indicating that the network is unreachable, preventing unnecessary server requests.
 
 ```kotlin
-fun checkConnectivity(): Boolean {
-    val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    val activeNetwork = connectivityManager.activeNetworkInfo
-    return activeNetwork?.isConnectedOrConnecting == true
-}
-
-// Usage before network operations
-if (!checkConnectivity()) {
-    showError("No internet connection. Please check your network and try again.")
-    return
-}
-```
-
-#### Network Timeout and Interrupted Connection
-
-- **Implementation**: The app handles network timeouts and interruptions by displaying appropriate error messages, minimizing user frustration and informing them of the issue.
-
-### Implementation in the Update Info View
-
-Added connectivity checks before updating user information to prevent errors during network disruptions.
-
-```kotlin
-fun updateUserInfo() {
-    if (!checkConnectivity()) {
-        showError("No internet connection. Please check your network and try again.")
-        return
+    private fun isNetworkAvailable(): Boolean {
+        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val network = connectivityManager.activeNetwork ?: return false
+            val networkCapabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+            return when {
+                networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> true
+                networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> true
+                networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> true
+                networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_BLUETOOTH) -> true
+                else -> false
+            }
+        } else {
+            val activeNetworkInfo = connectivityManager.activeNetworkInfo
+            return activeNetworkInfo != null && activeNetworkInfo.isConnected
+        }
     }
-    // Proceed with updating user info
-}
 ```
 
-### Implementation in the Change Password View
+![Imagen de WhatsApp 2024-11-04 a las 19 07 44_3d93f8d5](https://github.com/user-attachments/assets/210bfaae-3fea-46bb-a348-e607f6078c98)
+![Imagen de WhatsApp 2024-11-04 a las 19 07 45_a89bbc3f](https://github.com/user-attachments/assets/b4766d01-aa7b-4722-927f-100a868cd0c0)
 
-Integrated connectivity checks to ensure password changes occur only with a stable internet connection.
-
-```kotlin
-fun changePassword() {
-    if (!checkConnectivity()) {
-        showError("No internet connection. Please try again later.")
-        return
-    }
-    // Proceed with password change
-}
-```
-
-**Note**: The app prompts users to re-login if their session has expired, adding a layer of security while maintaining usability.
 
 ### Implementation in the Cart and Checkout Features
 
@@ -459,6 +446,8 @@ Appropriate messages are displayed to inform users about connectivity issues, en
 - **Type**: Type 2 (User Engagement Analysis)
 - **Contributor**: **Felipe Rueda**
 - **Context**: Understanding product popularity can help in promoting popular items and enhancing user engagement.
+![Imagen de WhatsApp 2024-11-04 a las 19 05 56_4847b7b3](https://github.com/user-attachments/assets/0cafc964-7246-4a39-a8ac-8da8826814a4)
+![Imagen de WhatsApp 2024-11-04 a las 19 05 57_7ece33a5](https://github.com/user-attachments/assets/e85393f3-a361-421d-ae9b-de43a4fe8457)
 
 #### Implementation
 
@@ -467,13 +456,45 @@ Appropriate messages are displayed to inform users about connectivity issues, en
   
 ```kotlin
 // Storing favorite product IDs locally
-fun saveFavoriteProduct(productId: String) {
-    val sharedPreferences = context.getSharedPreferences("Favorites", Context.MODE_PRIVATE)
-    val favorites = sharedPreferences.getStringSet("favoriteProducts", mutableSetOf()) ?: mutableSetOf()
-    favorites.add(productId)
-    sharedPreferences.edit().putStringSet("favoriteProducts", favorites).apply()
+package com.example.ecostyle.utils
+
+import android.content.Context
+
+object LocalStorageManager {
+
+    private const val PREFS_NAME = "EcostylePrefs"
+    private const val KEY_LIKED_PRODUCTS = "LikedProducts"
+
+    fun saveLikedProducts(context: Context, likedProductIds: Set<String>) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putStringSet(KEY_LIKED_PRODUCTS, likedProductIds).apply()
+    }
+
+    fun getLikedProducts(context: Context): Set<String> {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getStringSet(KEY_LIKED_PRODUCTS, emptySet()) ?: emptySet()
+    }
+
+    fun addLikedProduct(context: Context, productId: String) {
+        val likedProducts = getLikedProducts(context).toMutableSet()
+        likedProducts.add(productId)
+        saveLikedProducts(context, likedProducts)
+    }
+
+    fun removeLikedProduct(context: Context, productId: String) {
+        val likedProducts = getLikedProducts(context).toMutableSet()
+        likedProducts.remove(productId)
+        saveLikedProducts(context, likedProducts)
+    }
+
+    fun isProductLiked(context: Context, productId: String): Boolean {
+        val likedProducts = getLikedProducts(context)
+        return likedProducts.contains(productId)
+    }
 }
+
 ```
+![image](https://github.com/user-attachments/assets/5c675aa7-7748-4ae6-8922-058dee90b639)
 
 - **Product Popularity Insights**: Implemented a feature that tracks the number of likes each product receives.
 
@@ -1077,9 +1098,3 @@ By integrating Kotlin Coroutines and utilizing functions like `await()`, we sign
 ### f. Caching
 
 - **SharedPreferences**: Implemented caching in login and profile activities to enhance data retrieval speed and improve user experience.
-
----
-
-This wiki incorporates the functionalities implemented by Felipe, Lina, and Andrés, structured appropriately for our Kotlin-based project. Code snippets and images have been included to illustrate the implementations in our GitHub repository.
-
-Feel free to replace the placeholder image paths with actual paths where the images are stored in your repository, and add any additional details pertinent to your project.
