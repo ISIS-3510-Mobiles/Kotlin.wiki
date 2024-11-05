@@ -28,10 +28,8 @@ During the oral exam, we received crucial feedback emphasizing the need for robu
 
 To address this feedback, we strengthened the validation logic for user inputs in the following areas:
 
-![Register Validation Screenshot](https://github.com/user-attachments/assets/1034461d-41a3-4523-add6-3ba7c9e4fad0)
-
-![Authentication Validation Screenshot ](https://github.com/user-attachments/assets/43026bac-fd04-4a83-9a26-a7f18b75bd49)
-
+<img src="https://github.com/user-attachments/assets/1034461d-41a3-4523-add6-3ba7c9e4fad0" alt="Register Validation Screenshot" width="300"/>
+<img src="https://github.com/user-attachments/assets/43026bac-fd04-4a83-9a26-a7f18b75bd49" alt="Authentication Validation Screenshot" width="300"/>
 
 #### 1. Email Validation
 
@@ -137,8 +135,7 @@ To address this feedback, we strengthened the validation logic for user inputs i
 
 #### 6. Product Listing Form Validations
 
-
-![publish](https://github.com/user-attachments/assets/0f076468-9e38-486f-8bd8-e7913e13e0ec)
+<img src="https://github.com/user-attachments/assets/0f076468-9e38-486f-8bd8-e7913e13e0ec" alt="publish" width="300"/>
 
 We enhanced the `PublishItemFragment` to include comprehensive validations for product listing inputs, ensuring data integrity and enhancing user experience.
 
@@ -258,7 +255,7 @@ private fun validateQuantity(quantityEditText: EditText, errorTextView: TextView
 
 #### 7. Payment Form Validations
 
-![payment](https://github.com/user-attachments/assets/622a5828-cdc1-4396-af94-7a77eed3a673)
+<img src="https://github.com/user-attachments/assets/622a5828-cdc1-4396-af94-7a77eed3a673" alt="payment" width="300"/>
 
 
 In the `PaymentFragment`, we implemented validations to ensure that billing information is correctly entered.
@@ -359,8 +356,8 @@ Connectivity checks were integrated to prevent errors during network disruptions
     }
 ```
 
-![Imagen de WhatsApp 2024-11-04 a las 19 07 44_3d93f8d5](https://github.com/user-attachments/assets/210bfaae-3fea-46bb-a348-e607f6078c98)
-![Imagen de WhatsApp 2024-11-04 a las 19 07 45_a89bbc3f](https://github.com/user-attachments/assets/b4766d01-aa7b-4722-927f-100a868cd0c0)
+<img src="https://github.com/user-attachments/assets/210bfaae-3fea-46bb-a348-e607f6078c98" alt="internet" width="300"/>
+<img src="https://github.com/user-attachments/assets/b4766d01-aa7b-4722-927f-100a868cd0c0" alt="internet" width="300"/>
 
 
 ### Implementation in the Cart and Checkout Features
@@ -446,8 +443,8 @@ Appropriate messages are displayed to inform users about connectivity issues, en
 - **Type**: Type 2 (User Engagement Analysis)
 - **Contributor**: **Felipe Rueda**
 - **Context**: Understanding product popularity can help in promoting popular items and enhancing user engagement.
-![Imagen de WhatsApp 2024-11-04 a las 19 05 56_4847b7b3](https://github.com/user-attachments/assets/0cafc964-7246-4a39-a8ac-8da8826814a4)
-![Imagen de WhatsApp 2024-11-04 a las 19 05 57_7ece33a5](https://github.com/user-attachments/assets/e85393f3-a361-421d-ae9b-de43a4fe8457)
+<img src="https://github.com/user-attachments/assets/0cafc964-7246-4a39-a8ac-8da8826814a4" alt="Profile View" width="300"/>
+<img src="https://github.com/user-attachments/assets/e85393f3-a361-421d-ae9b-de43a4fe8457" alt="Profile View" width="300"/>
 
 #### Implementation
 
@@ -494,7 +491,9 @@ object LocalStorageManager {
 }
 
 ```
+Image of ID product on Local Storage: 
 ![image](https://github.com/user-attachments/assets/5c675aa7-7748-4ae6-8922-058dee90b639)
+
 
 - **Product Popularity Insights**: Implemented a feature that tracks the number of likes each product receives.
 
@@ -987,6 +986,7 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 - **Implementation**: Enabled users to favorite products, tracked likes to provide insights into popular items.
 
 ![Product Popularity Diagram](images/product_popularity_diagram.png)
+
 
 #### Business Question 2: "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
 
