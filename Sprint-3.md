@@ -369,7 +369,7 @@ Connectivity checks were integrated into the cart and checkout functionalities t
 
 #### Connectivity Checks in Cart Modifications
 
-<img width="341" alt="Captura de pantalla 2024-11-04 a la(s) 7 51 09 p m" src="https://github.com/user-attachments/assets/bea3d792-a543-4cd8-917e-1ac36b6fb404">
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 7 51 09 p m" src="https://github.com/user-attachments/assets/bea3d792-a543-4cd8-917e-1ac36b6fb404">
 
 
 Users are prevented from modifying the cart when there is no internet connection.
@@ -392,9 +392,9 @@ private fun updateCartItemQuantity(cartItem: CartItem) {
 
 #### Connectivity Checks Before Checkout
 
-<img width="325" alt="Captura de pantalla 2024-11-04 a la(s) 7 51 03 p m" src="https://github.com/user-attachments/assets/229112e2-62b1-45cb-9bba-af2cbc284021">
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 7 51 03 p m" src="https://github.com/user-attachments/assets/229112e2-62b1-45cb-9bba-af2cbc284021">
 
-<img width="370" alt="Captura de pantalla 2024-11-04 a la(s) 8 05 56 p m" src="https://github.com/user-attachments/assets/90c8adc9-0d36-4119-a5c5-501eb27dc5ba">
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 8 05 56 p m" src="https://github.com/user-attachments/assets/90c8adc9-0d36-4119-a5c5-501eb27dc5ba">
 
 
 
@@ -412,7 +412,7 @@ checkoutButton.setOnClickListener {
 
 ### Implementation in the Publish Item Feature
 
-<img width="328" alt="Captura de pantalla 2024-11-04 a la(s) 7 51 59 p m" src="https://github.com/user-attachments/assets/b71142b4-1620-4ea8-a870-824bd794e3ef">
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 7 51 59 p m" src="https://github.com/user-attachments/assets/b71142b4-1620-4ea8-a870-824bd794e3ef">
 
 Connectivity checks were added when users attempt to publish a new item for sale.
 
@@ -507,11 +507,14 @@ By tracking the number of favorites, we can determine which products are most li
 ### Business Question 2: "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
 
 
-<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 32 p m" src="https://github.com/user-attachments/assets/73c74cec-928d-42e1-8a8d-8fd5a056620b">
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 32 p m" src="https://github.com/user-attachments/assets/73c74cec-928d-42e1-8a8d-8fd5a056620b">
 
-<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 37 p m" src="https://github.com/user-attachments/assets/952a4151-09d6-462b-aafc-26af4651d047">
-<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 32 p m" src="https://github.com/user-attachments/assets/f30fdd9c-6b53-425e-a022-7c7e3c4097f1">
-<img width="200" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 52 p m" src="https://github.com/user-attachments/assets/fa3e00a5-2171-4262-8d17-47c25295e69d">
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 8 32 52 p m" src="https://github.com/user-attachments/assets/fa3e00a5-2171-4262-8d17-47c25295e69d">
+
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 32 p m" src="https://github.com/user-attachments/assets/f30fdd9c-6b53-425e-a022-7c7e3c4097f1">
+
+<img width="300" alt="Captura de pantalla 2024-11-04 a la(s) 8 33 37 p m" src="https://github.com/user-attachments/assets/952a4151-09d6-462b-aafc-26af4651d047">
+
 
 
 
