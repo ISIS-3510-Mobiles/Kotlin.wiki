@@ -126,6 +126,9 @@ fun validatePhoneNumber(phoneNumber: String): Boolean {
 
 #### 6. Product Listing Form Validations
 
+
+![publish](https://github.com/user-attachments/assets/0f076468-9e38-486f-8bd8-e7913e13e0ec)
+
 We enhanced the `PublishItemFragment` to include comprehensive validations for product listing inputs, ensuring data integrity and enhancing user experience.
 
 ##### Name Validation
@@ -243,6 +246,9 @@ private fun validateQuantity(quantityEditText: EditText, errorTextView: TextView
 - **Error Message**: Displayed below the image upload section if no image is selected.
 
 #### 7. Payment Form Validations
+
+![payment](https://github.com/user-attachments/assets/622a5828-cdc1-4396-af94-7a77eed3a673)
+
 
 In the `PaymentFragment`, we implemented validations to ensure that billing information is correctly entered.
 
