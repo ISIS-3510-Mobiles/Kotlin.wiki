@@ -870,63 +870,7 @@ fun saveUserSession(email: String, token: String) {
 
 ## 7. Caching Strategy
 
-Caching was implemented in the login and profile activities to enhance data retrieval speed and improve user experience.
-
-### Caching in Login Activity
-
-- **SharedPreferences**: Used to securely cache user credentials, enabling automatic login and quick email retrieval.
-
-```kotlin
-// Store user email and token
-fun saveUserCredentials(email: String, token: String) {
-    val editor = sharedPreferences.edit()
-    editor.putString("userEmail", email)
-    editor.putString("userToken", token)
-    editor.apply()
-}
-
-// Retrieve cached data
-fun loadUserCredentials() {
-    val email = sharedPreferences.getString("userEmail", null)
-    val token = sharedPreferences.getString("userToken", null)
-    // Use the retrieved credentials
-}
-```
-
-### Caching in Profile Activity
-
-- **SharedPreferences**: Utilized to cache user profile data, allowing quick access without frequent network calls.
-
-```kotlin
-// Load cached user data
-fun loadUserData() {
-    val name = sharedPreferences.getString("name", "")
-    val phone = sharedPreferences.getString("phone", "")
-    val address = sharedPreferences.getString("address", "")
-    val profileImageUrl = sharedPreferences.getString("profileImageUrl", null)
-    // Update UI with the cached data
-}
-
-// Update cache after data changes
-fun updateUserData(name: String, phone: String, address: String, profileImageUrl: String?) {
-    val editor = sharedPreferences.edit()
-    editor.putString("name", name)
-    editor.putString("phone", phone)
-    editor.putString("address", address)
-    if (profileImageUrl != null) {
-        editor.putString("profileImageUrl", profileImageUrl)
-    }
-    editor.apply()
-}
-```
-
-### Benefits
-
-- **Performance Improvement**: Reduces the number of network requests, enhancing app responsiveness.
-- **Offline Access**: Users can access their profile information even without an internet connection.
-- **Resource Optimization**: Minimizes data usage and server load.
-
----
+Andres debes completar 
 
 ## 8. How We Shared Our Implementation
 
@@ -1108,5 +1052,7 @@ By integrating Kotlin Coroutines and utilizing functions like `await()`, we sign
 
 
 ### f. Caching
+
+Andres complementa !
 
 - **SharedPreferences**: Implemented caching in login and profile activities to enhance data retrieval speed and improve user experience.
