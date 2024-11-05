@@ -568,27 +568,127 @@ By simplifying the listing process and ensuring data integrity through validatio
 
 - **Type**: Type 4 (Data-Driven Insights for Strategic Decisions)
 - **Contributor**: **Andrés Galvis**
-- **Context**: Identifying high resale value items helps in optimizing the catalog and guiding sellers on profitable listings.
+- **Context**:Identifying high resale value items helps in optimizing the catalog and guiding sellers on profitable listings.
 
 #### Implementation
+Data Collection:
 
-- **Data Collection**: Implemented tracking of sold items, including their types, brands, and sale prices.
-- **Analysis Tools**: Developed backend processes to analyze the collected data to determine which brands or types of clothing have the highest resale value.
+Enhanced Product Data Model: Added the initialPrice property to the Product data class to categorize the type of clothing. Utilized existing price field to monitor the original and resale prices of products.
 
 ```kotlin
-// Example of data structure for sold items
-data class SoldItem(
-    val productId: String,
-    val brand: String,
-    val category: String,
-    val salePrice: Double,
-    val originalPrice: Double
+data class Product(
+    val id: Int = -2,
+    val name: String? = null,
+    val price: String? = null,
+    val imageResource: String? = null,
+    val description: String? = null,
+    var isFavorite: Boolean = false,
+    val ecofriend: Boolean = false,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val quantity: Int = 0,
+    val initialPrice: String? = null, // Added property
+    val brand: String? = null,
+    var firebaseId: String = ""
 )
 ```
 
-#### Analysis
+#### Analysis Tools:
 
-By analyzing the resale values, we can provide recommendations to sellers on what items are in demand, and adjust the platform's focus to cater to popular brands or categories, enhancing profitability for both the platform and the users.
+Resale Value Ratio (RVR) Calculation: Implemented functions within ProductViewModel to compute the RVR by comparing price to initialPrice.
+
+Data Aggregation: Grouped products by brand to calculate average and median RVR metrics.
+
+Result Exporting: Automated the saving of aggregated metrics for external analysis.
+```
+    data class ResaleMetrics(
+        val groupKey: String,
+        val averageRVR: Double,
+        val medianRVR: Double,
+        val productCount: Int
+    )
+
+    // Function to perform the internal analysis
+    fun performInternalAnalysis() {
+        viewModelScope.launch {
+            try {
+                val products = repository.getProducts()
+
+                if (products.isNotEmpty()) {
+                    val metricsByBrand = calculateResaleMetrics(products) { it.brand }
+                    val metricsByProdType = calculateResaleMetrics(products) { it.prodType }
+
+                    // Log the results
+                    printResaleMetrics(metricsByBrand, "Brand")
+                    printResaleMetrics(metricsByProdType, "Product Type")
+
+                    // Save results to CSV files
+                    saveMetricsToCsv(metricsByBrand, "brand_metrics.csv")
+                    saveMetricsToCsv(metricsByProdType, "prodtype_metrics.csv")
+                } else {
+                    Log.d("ProductViewModel", "No products available for analysis.")
+                }
+            } catch (e: Exception) {
+                Log.e("ProductViewModel", "Error performing internal analysis", e)
+            }
+        }
+    }
+
+    // Helper function to parse price strings to Double
+    private fun parsePrice(priceStr: String?): Double? {
+        return priceStr?.replace(Regex("[^\\d.]"), "")?.toDoubleOrNull()
+    }
+
+    // Function to calculate resale metrics grouped by a key (brand or product type)
+    private fun calculateResaleMetrics(
+        products: List<Product>,
+        groupBy: (Product) -> String?
+    ): List<ResaleMetrics> {
+        return products.groupBy { groupBy(it) ?: "Unknown" }
+            .mapNotNull { (groupKey, productsInGroup) ->
+                val rvrValues = productsInGroup.mapNotNull { product ->
+                    val initialPrice = parsePrice(product.initialPrice)
+                    val resalePrice = parsePrice(product.price)
+                    if (initialPrice != null && resalePrice != null && initialPrice > 0) {
+                        (resalePrice / initialPrice) * 100
+                    } else {
+                        null
+                    }
+                }
+
+                if (rvrValues.isNotEmpty()) {
+                    ResaleMetrics(
+                        groupKey = groupKey,
+                        averageRVR = rvrValues.average(),
+                        medianRVR = rvrValues.median(),
+                        productCount = rvrValues.size
+                    )
+                } else {
+                    null
+                }
+            }
+    }
+
+    // Extension function to calculate the median of a list of Doubles
+    private fun List<Double>.median(): Double {
+        if (isEmpty()) return 0.0
+        val sortedList = sorted()
+        val middle = size / 2
+        return if (size % 2 == 0) {
+            (sortedList[middle - 1] + sortedList[middle]) / 2
+        } else {
+            sortedList[middle]
+        }
+    }
+```
+
+#### Analysis
+By analyzing the Resale Value Ratio (RVR) across different brands and product types, we gain valuable insights into which categories retain the most value when resold on our platform. This analysis enables the following strategic decisions:
+
+Inventory Optimization: Focus on stocking brands and product types with higher RVR, ensuring a more profitable inventory.
+Seller Guidance: Provide sellers with data-driven recommendations on which items are likely to yield higher resale prices, encouraging more profitable listings.
+Marketing Strategies: Promote brands and categories that demonstrate strong resale performance, attracting both buyers and sellers to these high-value segments.
+Platform Growth: Enhance overall platform profitability by aligning inventory and marketing efforts with data-backed insights on resale value trends.
 
 ---
 
