@@ -528,56 +528,241 @@ By analyzing the resale values, we can provide recommendations to sellers on wha
 
 ---
 
+---
+
 ## 5. Multithreading
 
-To optimize performance and improve response times, we implemented multithreading using Kotlin Coroutines in the repository and cart functionalities.
+To optimize performance and improve response times, we implemented multithreading using **Kotlin Coroutines** in the repository and cart functionalities. This approach ensures that intensive tasks, such as network and database operations, do not block the main thread, resulting in a smoother and more responsive user experience.
 
 ### Implementation in the Cart Functionality
 
-In the `CheckoutFragment`, multithreading is used to handle database operations asynchronously, preventing the UI from freezing during network requests.
+In the `CheckoutFragment`, we handle cart operations like loading items, updating quantities, and verifying stock before checkout. These operations involve network calls to Firebase Firestore, which can be time-consuming. By using Kotlin Coroutines, we perform these tasks asynchronously.
+
+#### Loading Cart Items Asynchronously
 
 ```kotlin
-// Load cart items in the background
 private fun loadCartItems() {
-    GlobalScope.launch(Dispatchers.IO) {
-        try {
-            val documents = db.collection("carts").document(userId).collection("items").get().await()
-            val cartItems = documents.toObjects(CartItem::class.java)
-            withContext(Dispatchers.Main) {
-                cartAdapter.setCartItems(cartItems)
-                updateTotalPrice()
-            }
-        } catch (e: Exception) {
-            withContext(Dispatchers.Main) {
-                Toast.makeText(context, "Error loading cart.", Toast.LENGTH_SHORT).show()
+    val db = FirebaseFirestore.getInstance()
+    val userId = FirebaseAuth.getInstance().currentUser?.uid
+
+    if (userId != null) {
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                val documents = db.collection("carts").document(userId).collection("items").get().await()
+                val cartItems = mutableListOf<CartItem>()
+                totalPrice = 0.0
+                var itemCount = 0
+
+                for (document in documents) {
+                    val cartItem = document.toObject(CartItem::class.java)
+                    cartItem?.let {
+                        cartItem.id = document.id
+                        cartItems.add(cartItem)
+
+                        val cleanPrice = cartItem.productPrice.replace("$", "").toDoubleOrNull() ?: 0.0
+                        totalPrice += cleanPrice * cartItem.quantity
+                        itemCount += cartItem.quantity
+                    }
+                }
+
+                withContext(Dispatchers.Main) {
+                    cartAdapter.setCartItems(cartItems)
+                    updateTotalPrice()
+                    updateItemCount(itemCount)
+                    updateCartStatus(cartItems.isNotEmpty())
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(context, "Error loading cart.", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
 }
 ```
+
+**Explanation:**
+
+- **GlobalScope.launch(Dispatchers.IO):** We launch a coroutine in the IO dispatcher, optimized for offloading blocking IO tasks.
+- **Asynchronous Data Fetching:** Using `await()` on the `get()` call suspends the coroutine until the data is retrieved from Firestore without blocking the main thread.
+- **Data Processing:** We process the retrieved documents in the background thread, calculating the total price and item count.
+- **UI Update on Main Thread:** The `withContext(Dispatchers.Main)` block ensures that UI updates happen on the main thread to avoid concurrency issues.
+
+#### Verifying Stock Before Checkout
+
+```kotlin
+private fun verifyStockBeforeCheckout() {
+    val db = FirebaseFirestore.getInstance()
+    val userId = FirebaseAuth.getInstance().currentUser?.uid
+
+    if (userId != null) {
+        val cartRef = db.collection("carts").document(userId).collection("items")
+
+        GlobalScope.launch(Dispatchers.IO) {
+            val snapshot = cartRef.get().await()
+            var allAvailable = true
+
+            snapshot.documents.forEach { document ->
+                val cartItem = document.toObject(CartItem::class.java)
+                cartItem?.let {
+                    if (cartItem.firebaseId.isNotEmpty()) {
+                        val productRef = db.collection("Products").document(cartItem.firebaseId)
+                        val productDoc = productRef.get().await()
+                        val availableQuantity = productDoc.getLong("quantity")?.toInt() ?: 0
+
+                        if (cartItem.quantity > availableQuantity) {
+                            allAvailable = false
+                            withContext(Dispatchers.Main) {
+                                Toast.makeText(requireContext(), "The available quantity of ${cartItem.productName} is $availableQuantity.", Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (allAvailable) {
+                withContext(Dispatchers.Main) {
+                    proceedToPayment(snapshot.documents.mapNotNull { it.toObject(CartItem::class.java) })
+                }
+            }
+        }
+    }
+}
+```
+
+**Explanation:**
+
+- **Stock Verification in Background:** The entire stock verification process runs in the IO dispatcher, ensuring the main thread is free for UI interactions.
+- **Nested Asynchronous Calls:** We perform nested `await()` calls when fetching product details, which could otherwise block the main thread if not handled asynchronously.
+- **User Feedback:** Any messages to the user are dispatched on the main thread using `withContext(Dispatchers.Main)`.
 
 ### Implementation in the Repository
 
-In the `ProductRepository`, multithreading ensures that network operations, such as fetching products, do not block the main thread.
+In the `ProductRepository`, we handle data operations related to products, such as fetching product lists and publishing new products to Firestore.
+
+#### Fetching Products Asynchronously
 
 ```kotlin
 suspend fun getProducts(): List<Product> {
-    return withContext(Dispatchers.IO) {
-        try {
-            val result = db.collection("Products").get().await()
-            result.toObjects(Product::class.java)
-        } catch (e: Exception) {
-            emptyList()
+    return try {
+        val result = db.collection("Products").get().await()
+        result.mapNotNull { document ->
+            val product = document.toObject(Product::class.java)
+            product.firebaseId = document.id
+            product
         }
+    } catch (e: Exception) {
+        Log.e("ProductRepository", "Error getting products", e)
+        emptyList()
     }
 }
 ```
 
-### Benefits
+**Explanation:**
 
-- **Improved Performance**: By offloading intensive tasks to background threads, the app remains responsive.
-- **Enhanced User Experience**: Users can interact with the app without delays caused by long-running operations.
-- **Scalability**: Multithreading prepares the app to handle more significant amounts of data and users in the future.
+- **Suspend Function:** The `suspend` keyword allows this function to be called from a coroutine, suspending execution without blocking threads.
+- **Asynchronous Data Retrieval:** Using `await()` ensures that the data retrieval from Firestore happens asynchronously.
+- **Error Handling:** We catch exceptions to prevent crashes and log any errors encountered during the fetch.
+
+#### Publishing a Product Asynchronously
+
+```kotlin
+suspend fun publishProductToFirestore(
+    name: String,
+    price: String,
+    description: String,
+    ecoFriendly: Boolean,
+    imageUri: Uri,
+    quantity: Int,
+    latitude: Double,
+    longitude: Double,
+    brand: String,
+    initialPrice: String
+): Boolean {
+    return try {
+        // Fetch the current maximum product ID
+        val querySnapshot = db.collection("Products")
+            .orderBy("id", Query.Direction.DESCENDING)
+            .limit(1)
+            .get()
+            .await()
+
+        val newId = if (querySnapshot != null && querySnapshot.documents.isNotEmpty()) {
+            val lastId = querySnapshot.documents[0].getLong("id") ?: 0L
+            lastId + 1
+        } else {
+            1L
+        }
+
+        // Upload the product image to Firebase Storage
+        val imageId = UUID.randomUUID().toString()
+        val storageRef = storage.reference.child("product_images/$imageId.jpg")
+        storageRef.putFile(imageUri).await()
+
+        // Get the download URL of the uploaded image
+        val downloadUrl = storageRef.downloadUrl.await()
+
+        // Prepare product data
+        val productData = hashMapOf(
+            "id" to newId,
+            "name" to name,
+            "price" to price,
+            "description" to description,
+            "ecofriendly" to ecoFriendly,
+            "imageResource" to downloadUrl.toString(),
+            "isFavorite" to false,
+            "latitude" to latitude,
+            "longitude" to longitude,
+            "quantity" to quantity,
+            "brand" to brand,
+            "initialPrice" to initialPrice
+        )
+
+        // Add the product data to Firestore
+        db.collection("Products").add(productData).await()
+
+        true  // Successfully published
+    } catch (e: Exception) {
+        Log.e("ProductRepository", "Error publishing product", e)
+        false  // Failed to publish
+    }
+}
+```
+
+**Explanation:**
+
+- **Complex Asynchronous Workflow:** The function performs multiple asynchronous operations in sequence:
+  - Fetching the current maximum product ID.
+  - Uploading the product image to Firebase Storage.
+  - Retrieving the download URL of the uploaded image.
+  - Adding the product data to Firestore.
+- **Use of `await()`:** Each asynchronous call uses `await()` to suspend the coroutine until the operation completes, preventing blocking of the main thread.
+- **Suspend Function:** Allows the function to be called within a coroutine context.
+
+### Benefits of Using Kotlin Coroutines
+
+- **Non-Blocking UI:** By offloading network and database operations to background threads, we keep the main thread free, ensuring the UI remains responsive.
+- **Simplified Asynchronous Code:** Coroutines allow us to write asynchronous code sequentially, making it more readable and maintainable compared to callbacks or traditional threading methods.
+- **Efficient Resource Utilization:** Coroutines are lightweight; we can run many coroutines without significant overhead, unlike traditional threads.
+- **Error Handling:** Exceptions in coroutines can be caught and handled gracefully, improving app stability.
+
+### How Coroutines Improve App Responsiveness
+
+- **Asynchronous Execution:** Operations that could take time, such as network requests or database transactions, are executed asynchronously. The main thread is not blocked, so the app remains responsive to user input.
+- **Concurrency Management:** Coroutines manage concurrency efficiently, allowing multiple operations to run simultaneously without complicated thread management.
+- **UI Updates on Main Thread:** By switching contexts using `withContext(Dispatchers.Main)`, we ensure that UI updates happen safely on the main thread.
+
+### Key Components and Functions
+
+- **`GlobalScope.launch`:** Starts a new coroutine on the global scope. In production, it's advisable to use structured concurrency with `lifecycleScope` or `viewModelScope` to tie the coroutine's lifecycle to the component.
+- **`Dispatchers.IO`:** A dispatcher optimized for IO-bound operations, such as network or database operations.
+- **`suspend` Functions:** Functions that can suspend execution without blocking the thread. They can only be called from other suspend functions or coroutines.
+- **`await()`:** Suspends the coroutine until the Task completes, converting Firebase Tasks into coroutine-friendly suspend functions.
+- **`withContext(Dispatchers.Main)`:** Switches the coroutine context to the main thread, ensuring that UI updates are thread-safe.
+
+### Conclusion
+
+By integrating Kotlin Coroutines and utilizing functions like `await()`, we significantly enhanced the app's performance and responsiveness. Intensive operations run in the background, freeing up the main thread for a smooth user experience. This multithreading strategy allows the app to handle complex tasks efficiently without compromising usability.
 
 ---
 
