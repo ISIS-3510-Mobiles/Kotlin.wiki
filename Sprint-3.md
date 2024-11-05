@@ -572,7 +572,6 @@ By simplifying the listing process and ensuring data integrity through validatio
 
 #### Implementation
 Data Collection:
-
 Enhanced Product Data Model: Added the initialPrice property to the Product data class to categorize the type of clothing. Utilized existing price field to monitor the original and resale prices of products.
 
 ```kotlin
