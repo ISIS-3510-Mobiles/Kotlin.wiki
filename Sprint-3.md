@@ -984,6 +984,16 @@ fun saveUserSession(email: String, token: String) {
 
 ## 7. Caching Strategy
 
+![WhatsApp Image 2024-11-04 at 10 52 23 PM](https://github.com/user-attachments/assets/ba96c98a-0b9c-4670-8cf9-6015a0d37c56)
+
+The image shows the app running online with the proximity filter applied. In this view, the user’s location is accessed and results update in real time as the user adjusts the proximity filter or their location changes.
+
+![WhatsApp Image 2024-11-04 at 10 52 22 PM](https://github.com/user-attachments/assets/b0291cc5-d3ac-4fbd-9b7e-e8e600c61a58)
+This image depicts the app in offline mode with no filter applied. Since no filter is applied it does not considering the user’s location saved in cache. 
+
+![WhatsApp Image 2024-11-04 at 10 52 23 PM (1)](https://github.com/user-attachments/assets/8d88b1d5-9bae-47e3-a7f9-0056df49f847)
+The final image displays the app in offline mode with the proximity filter still applied. The user’s last known location is cached, and the products displayed are sorted based on that cached location. No new data is fetched, and only previously stored items appear, sorted by proximity.
+
 To enhance performance and reduce redundant network calls, we implemented caching for user location and toggle button states, particularly for proximity-based features. This ensures that user interactions and location-based updates are optimized, improving both speed and efficiency in retrieving data.
 
 Implementation in Proximity Toggle Button We handle user location and proximity features within the main activity. The user's location is fetched and cached for subsequent proximity-related operations, reducing the need for repeated API calls. The proximity toggle button controls features that depend on user location, allowing users to enable or disable proximity-based actions. By caching the toggle state, we ensure a consistent experience across app sessions.
