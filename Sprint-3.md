@@ -984,7 +984,71 @@ fun saveUserSession(email: String, token: String) {
 
 ## 7. Caching Strategy
 
-Andres debes completar 
+To enhance performance and reduce redundant network calls, we implemented caching for user location and toggle button states, particularly for proximity-based features. This ensures that user interactions and location-based updates are optimized, improving both speed and efficiency in retrieving data.
+
+Implementation in Proximity Toggle Button We handle user location and proximity features within the main activity. The user's location is fetched and cached for subsequent proximity-related operations, reducing the need for repeated API calls. The proximity toggle button controls features that depend on user location, allowing users to enable or disable proximity-based actions. By caching the toggle state, we ensure a consistent experience across app sessions.
+
+Caching User Location
+```
+private fun cacheUserLocation(location: Location) {
+    val sharedPreferences = getSharedPreferences("location_prefs", MODE_PRIVATE)
+    val editor = sharedPreferences.edit()
+    editor.putString("latitude", location.latitude.toString())
+    editor.putString("longitude", location.longitude.toString())
+    editor.apply()
+}
+
+private fun getCachedLocation(): Location? {
+    val sharedPreferences = getSharedPreferences("location_prefs", MODE_PRIVATE)
+    val latitude = sharedPreferences.getString("latitude", null)?.toDoubleOrNull()
+    val longitude = sharedPreferences.getString("longitude", null)?.toDoubleOrNull()
+
+    return if (latitude != null && longitude != null) {
+        Location("").apply {
+            this.latitude = latitude
+            this.longitude = longitude
+        }
+    } else {
+        null
+    }
+}
+```
+### Explanation:
+
+Caching User Location: We store the user's location in SharedPreferences to avoid unnecessary API calls, reducing latency and improving app responsiveness.
+Retrieving Cached Location: On subsequent operations, we retrieve the cached location from SharedPreferences, ensuring the app has quick access to the user's current or last known position.
+```
+private fun cacheProximityToggle(isEnabled: Boolean) {
+    val sharedPreferences = getSharedPreferences("toggle_prefs", MODE_PRIVATE)
+    sharedPreferences.edit().putBoolean("proximity_toggle", isEnabled).apply()
+}
+
+private fun getCachedProximityToggle(): Boolean {
+    val sharedPreferences = getSharedPreferences("toggle_prefs", MODE_PRIVATE)
+    return sharedPreferences.getBoolean("proximity_toggle", false)
+}
+
+toggleButton.setOnCheckedChangeListener { _, isChecked ->
+    cacheProximityToggle(isChecked)
+    if (isChecked) {
+        // Enable proximity-based actions
+    } else {
+        // Disable proximity-based actions
+    }
+}
+```
+### Explanation:
+
+### Caching Proximity Toggle State: We store the toggle button's state (enabled/disabled) in SharedPreferences, ensuring persistence across app sessions.
+Using Cached Toggle State: We retrieve the cached state on app start, ensuring the user’s preference for proximity-based actions remains intact.
+Benefits of Caching
+
+### Improved Performance: By caching the user's location and the toggle button state, we reduce the number of repeated network calls and database queries, resulting in faster response times and lower battery consumption.
+Consistent User Experience: Users experience a consistent app state even after restarting the app, as their preferences and location are maintained through caching.
+
+### Simplified Code: Caching mechanisms simplify the code by reducing the complexity of handling asynchronous operations for frequently accessed data.
+In conclusion, by implementing caching for user location and proximity toggle states, we optimized the app’s performance and responsiveness.
+
 
 ## 8. How We Shared Our Implementation
 
@@ -1003,9 +1067,9 @@ Our team collaborated using version control systems and regular meetings to dist
   - Enhanced the **Checkout Process** with connectivity checks and validations.
 
 - **Andrés Galvis**:
-  - Addressed the business question "What types of clothing or brands have the highest resale value on our platform?"
-  - Handled **Profile Customization Features**, allowing users to upload profile photos.
-  - Worked on **Caching Strategies** in the profile activity.
+  - Addressed the business question "Which brands have the highest resale value on our platform?"
+  - Developed **Offline Filtering**, options allowing users to maintain the filters they defined in differente connectivity scenarios.
+  - Implemented **Caching Strategies** in the profile activity.
   - Implemented data collection and analysis tools to provide insights into product resale values.
 
 We used GitHub for code sharing and issue tracking, ensuring seamless integration of each member's contributions.
@@ -1034,7 +1098,7 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 - **Product Popularity Insights**: Implemented tracking of product likes to identify popular items.
 - **Multithreading**: Applied in repository and cart functionalities to improve performance.
 - **Local Storage**: Implemented for cart data, sale form data, favorites, and user session data to ensure data persistence.
-- **Caching Strategy**: Utilized in login and profile activities for managing user data.
+- **Caching Strategy**: Utilized in login and profile activities for managing user data, aswell as for user location and product filtering preferences.
 
 ### b. Business Questions for This Sprint with Pipeline
 
@@ -1163,6 +1227,47 @@ By integrating Kotlin Coroutines and utilizing functions like `await()`, we sign
 
 ### f. Caching
 
-Andres complementa !
+#### Caching for User Location and Filtering
+
+In our application, we implemented a caching mechanism to optimize user location data retrieval and product filtering operations. This approach minimizes redundant network requests and ensures quicker responses when the app needs to access previously fetched data.
+
+#### Implementation Details
+Use of Local Cache for User Location
+Location Data Caching: We stored user location data locally to avoid repeated API calls to the location services. This ensures the app can retrieve the user's last known location instantly, even when the network connection is slow or unavailable.
+
+Automatic Refresh: We implemented an automatic refresh mechanism that checks the accuracy and freshness of the cached location data. If the cached data is outdated or the user moves to a significantly different location, the app triggers an update to fetch new data from the location API.
+
+Caching for Product Filtering
+Filter Criteria Caching: Filter options selected by the user, such as product categories, price ranges, or brand preferences, are cached locally. This allows the app to quickly apply filters without querying the server for the same data repeatedly.
+
+Efficient Filter Updates: When new filter criteria are applied, the app only fetches new data if necessary (e.g., if no relevant products are cached). This reduces server load and improves the responsiveness of the app, especially when multiple filters are being adjusted.
+
+Data Expiration and Invalidations
+Time-Based Expiration: Cached data, both for user location and product filters, is set to expire after a predefined time interval. This ensures the app does not rely on stale data and always provides accurate information to the user.
+
+Invalidation on Significant Change: In cases where a user moves to a different region or updates product filters drastically, the cache is invalidated, and new data is fetched to reflect the latest available options.
+
+#### Benefits
+Faster Access to Data
+Reduced Latency: By caching the user location and filter settings, the app responds faster to user actions, such as location-based searches or applying product filters. This minimizes wait times for the user and delivers an overall smoother experience.
+
+Offline Accessibility: When the user is offline or experiencing network issues, the app can still offer basic functionality, such as displaying cached products and location data, ensuring a better experience in low-connectivity environments.
+
+Optimized Network Usage
+Fewer API Requests: Caching reduces the number of API calls for retrieving user location and filter-related data, which in turn decreases the app's dependency on network availability and reduces server load.
+Improved User Experience
+Seamless Transitions: The app transitions smoothly between cached and fresh data, so users experience minimal delays when accessing location-based features or applying filters.
+
+Instant Feedback: Filter changes take effect immediately without waiting for network responses, providing users with instant feedback when refining their search options.
+
+#### How It Enhances App Responsiveness
+Instant Location Retrieval: With location data cached locally, the app can instantly access the user's last known location, improving response time for location-based features like nearby products or services.
+
+Quick Filter Application: Cached filter data allows the app to quickly adjust product listings, ensuring that users can see relevant results without waiting for fresh data retrieval.
+
+Reduced Dependence on Network Speed: Caching helps the app maintain responsiveness even in situations where network speed is slow or connectivity is unreliable.
+
+#### Summary
+By implementing caching strategies for user location and filtering, we significantly improved the app's performance and user experience. Users benefit from faster access to critical data, reduced latency, and seamless interactions even in offline or low-connectivity scenarios. Caching also reduces server load and optimizes network traffic, ensuring the app can scale efficiently.
 
 - **SharedPreferences**: Implemented caching in login and profile activities to enhance data retrieval speed and improve user experience.
