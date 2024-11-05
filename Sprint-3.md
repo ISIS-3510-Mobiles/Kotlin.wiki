@@ -929,7 +929,6 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 - **Type**: Type 2 (User Engagement Analysis)
 - **Implementation**: Enabled users to favorite products, tracked likes to provide insights into popular items.
 
-![Product Popularity Diagram](images/product_popularity_diagram.png)
 
 
 #### Business Question 2: "Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?"
@@ -937,14 +936,11 @@ We used GitHub for code sharing and issue tracking, ensuring seamless integratio
 - **Type**: Type 2 (Direct User Experience Improvement)
 - **Implementation**: Streamlined the item listing process with a user-friendly form, validations, and local storage for data persistence.
 
-![Publish Item Form Screenshot](images/publish_item_form.png)
-
 #### Business Question 3: "What types of clothing or brands have the highest resale value on our platform?"
 
 - **Type**: Type 4 (Data-Driven Insights for Strategic Decisions)
 - **Implementation**: Collected and analyzed data on sold items to identify high resale value brands and categories.
 
-![Resale Value Analysis Diagram](images/resale_value_analysis_diagram.png)
 
 ### c. Eventual Connectivity
 
