@@ -6,4 +6,4 @@ Welcome to the Flutter wiki!
 
 ## [Sprint 3 - Kotlin](https://github.com/ISIS-3510-Mobiles/Kotlin/wiki/Sprint-3)
 
-[Sprint 4 - Kotlin](https://github.com/ISIS-3510-Mobiles/Kotlin/wiki/Sprint-4-%E2%80%90-Kotlin)
+## [Sprint 4 - Kotlin](https://github.com/ISIS-3510-Mobiles/Kotlin/wiki/Sprint-4-%E2%80%90-Kotlin)
