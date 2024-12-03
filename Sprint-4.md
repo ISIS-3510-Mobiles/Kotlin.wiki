@@ -268,7 +268,26 @@ class ProductRepository {
 
     private val db = FirebaseFirestore.getInstance()
 
-    // The getProductById method was removed to reduce unnecessary complexity.
+    suspend fun getProducts(): List<Product> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val result = db.collection("Products")
+                    .get()
+                    .await()
+
+                result.mapNotNull { document ->
+                    val product = document.toObject(Product::class.java)
+                    product.firebaseId = document.id
+                    product
+                }
+            } catch (e: Exception) {
+                Log.e("ProductRepository", "Error getting products", e)
+                emptyList()
+            }
+        }
+    }
+...
+
 }
 ```
 
