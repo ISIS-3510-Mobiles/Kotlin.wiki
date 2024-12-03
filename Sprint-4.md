@@ -435,10 +435,14 @@ We have delivered the following features, categorized by sprint:
 
   - **How important is the Profile View Image for users ?** (Felipe Rueda)
   - **On which day of the week do users log the most hours in the application?** (Andrés Galvis)
+  - **How often do notifications lead directly to a purchase, and what factors influence whether users act on them?** (Lina Ojeda)
+  - **What specific points in the checkout process contribute most to cart abandonment, and how can notifications effectively encourage users to complete their purchase?** (Lina Ojeda)
+
 - **Sprint 3**:
 
   - **What are the most favorites product ?** (Felipe Rueda)
   - **What types of clothing or brands have the highest resale value on our platform?** (Andrés Galvis)
+  - **Are there pain points in adding items to the catalog, and would a streamlined form help users list their items more easily?** (Lina Ojeda)
 
 
 - **Sprint 4**:
