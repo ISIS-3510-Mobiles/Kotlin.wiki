@@ -258,7 +258,7 @@ class ProductRepository {
         }
     }
 }
-```
+
 
 ---
 
@@ -267,6 +267,7 @@ class ProductRepository {
 class ProductRepository {
 
     private val db = FirebaseFirestore.getInstance()
+    private val storage = FirebaseStorage.getInstance()
 
     suspend fun getProducts(): List<Product> {
         return withContext(Dispatchers.IO) {
@@ -286,10 +287,10 @@ class ProductRepository {
             }
         }
     }
-...
 
+#falta codigo 
 }
-```
+
 
 ---
 
