@@ -101,13 +101,55 @@ To improve the app's performance, we designed and implemented several micro-opti
 
   *[Placeholder for profiling tool screenshots and performance metrics]*
 
-### 2.2 Second Micro-Optimization
+### 2.2 Second Micro-Optimization : Cache Calculated Distances
 
-*[Placeholder for future implementation]*
+If product proximity is calculated frequently, implement a cache to store the results and avoid recalculating distances for the same pairs of coordinates.
+
+```kotlin
+private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        Log.d("DistanceCalc", "Calculating distance: From ($lat1, $lon1) to ($lat2, $lon2)")
+
+        val earthRadius = 6371.0
+        val dLat = Math.toRadians(lat2 - lat1)
+        val dLon = Math.toRadians(lon2 - lon1)
+        val a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2)
+        val c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+        return earthRadius * c
+    }
+```
+private val distanceCache = mutableMapOf<Pair<String, String>, Double>()
+
+private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+    val key = Pair("$lat1-$lon1", "$lat2-$lon2")
+    return distanceCache[key] ?: run {
+        val earthRadius = 6371.0
+        val dLat = Math.toRadians(lat2 - lat1)
+        val dLon = Math.toRadians(lon2 - lon1)
+        val a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2)
+        val c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+        val distance = earthRadius * c
+        distanceCache[key] = distance
+        distance
+    }
+}
+
+```kotlin
+
+```
 
 ### 2.3 Third Micro-Optimization
 
-*[Placeholder for future implementation]*
+```kotlin
+
+```
+
+```kotlin
+
+```
 
 ---
 
