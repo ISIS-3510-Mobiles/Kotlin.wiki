@@ -258,8 +258,8 @@ class ProductRepository {
         }
     }
 }
+```
 
-...
 ---
 
 #### **Code Snippet After:**
@@ -267,7 +267,6 @@ class ProductRepository {
 class ProductRepository {
 
     private val db = FirebaseFirestore.getInstance()
-    private val storage = FirebaseStorage.getInstance()
 
     suspend fun getProducts(): List<Product> {
         return withContext(Dispatchers.IO) {
@@ -287,9 +286,11 @@ class ProductRepository {
             }
         }
     }
+...
 
 }
-...
+```
+
 ---
 
 ### **Improvements Observed:**
@@ -297,7 +298,6 @@ class ProductRepository {
 2. **Focus on Relevant Logic:** By retaining only essential variables and methods, the class becomes clearer and easier to understand.
 3. **Reduced Maintenance Overhead:** Removing unused logic simplifies maintenance and minimizes the chance of future bugs.
 4. **Performance Optimization:** Eliminating unused methods can reduce runtime memory usage, especially if the method could be invoked mistakenly.
-
 -----
 
 ## 3. New Features Implemented
