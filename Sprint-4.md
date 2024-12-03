@@ -379,6 +379,12 @@ We have delivered the following features, categorized by sprint:
 
   - **Comments**: Stores unsent comments locally until they can be uploaded.
 
+![image](https://github.com/user-attachments/assets/6e434da9-21a9-4343-9bd3-24b11be1bd04)
+![Message in LocalStorage]()
+<img src="https://github.com/user-attachments/assets/4ff390fb-6c90-4ae3-864d-1b03e1e5b765" 
+     alt="Message in LocalStorage 2" 
+     width="300"/>
+
 ### 6.5 Multi-Threading Strategies
 
 - Applied in the **Checkout Process** during micro-optimization to enhance performance and responsiveness.
