@@ -32,14 +32,24 @@ To improve the app's performance, we designed and implemented several micro-opti
 
 ![image](https://github.com/user-attachments/assets/cda34e92-9e9e-4878-8455-10f3f04e93f6)
 
+The profiler shows that HomeActivity is frequently transitioning between stopped and destroyed states, which might indicate inefficient resource handling or unnecessary lifecycle restarts. The CPU usage graph reveals occasional spikes, likely due to heavy operations like API calls, database queries, or UI rendering. The Main Thread is highly active (yellow bars), suggesting that some intensive tasks are being handled on the UI thread, which could lead to lag or unresponsiveness. 
+
 ![image](https://github.com/user-attachments/assets/c19f601e-8406-48cf-aec1-fbb0ef1fcb90)
+
+This profiler screenshot focuses on the main thread's activity, showing frequent execution of rendering tasks such as doFrame, performTraversals, and syncAndDrawFrame. These indicate significant time spent on UI updates and layout traversal, suggesting that rendering operations are potentially expensive. The gaps between the activity blocks suggest waiting for inputs or idle time, but the continuous looping might point to performance bottlenecks caused by complex or nested layouts. 
 
 ![image](https://github.com/user-attachments/assets/8293290c-ac7e-4adb-a796-d53fe0fa9a4b)
 
+This profiler summary provides a breakdown of the longest-running events on the main thread during a selected 214.23 ms time range. Key events like run, invoke, main, and loop each have a Wall Duration of ~35.68 seconds, indicating their cumulative impact across the profiling session. The doFrame and performTraversals methods are among the subsequent top tasks, with each lasting ~17 ms, aligning with frame rendering operations. The CPU duration for these tasks (e.g., ~3.35 ms) shows relatively efficient CPU usage, but the long wall durations suggest tasks might be blocked or waiting for external operations (e.g., rendering or I/O).
+
 ![image](https://github.com/user-attachments/assets/32aeea6d-4dd9-433a-aa0d-33c0daf53d0f)
+
+This profiler screenshot focuses on CPU usage and thread activity over a timeline, particularly during the lifecycle of HomeActivity. The CPU graph shows periodic spikes, indicating bursts of processing (likely UI updates, background tasks, or rendering). The pink dots represent lifecycle transitions (e.g., stopped and destroyed states), suggesting frequent activity changes. The Threads section lists 88 threads, with notable entries like RenderThread, DefaultDispatch, and Firebase Background, pointing to active rendering, asynchronous tasks, and Firebase operations.The frequent lifecycle events may indicate inefficient activity transitions or resource management. The spikes in CPU usage suggest potential bottlenecks during operations like rendering or background task execution.
+
 
 ![image](https://github.com/user-attachments/assets/2927cc28-f42a-4062-916f-85723a1f6610)
 
+This screenshot highlights CPU profiling over a longer period (1.21 minutes), focusing on HomeActivity. The interaction timeline shows repeated lifecycle events (stopped, destroyed), suggesting frequent transitions. The CPU usage graph shows consistent activity with periodic spikes, likely tied to rendering, user interaction, or background tasks. The Threads section lists active threads, with the main thread showing high activity (yellow and blue segments) due to rendering (RenderThread) and binder communication tasks.The frequent lifecycle transitions indicate inefficiencies in activity management or possible unnecessary restarts. The CPU spikes align with intensive operations, possibly caused by complex layouts, rendering tasks, or heavy computations. 
 
 
 **Optimization Implementation:**
