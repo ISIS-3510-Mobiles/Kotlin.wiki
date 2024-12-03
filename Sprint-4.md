@@ -4,31 +4,6 @@ Welcome to the Sprint 4 documentation of our mobile application project. This sp
 
 ---
 
-## Table of Contents
-
-1. [[Value Proposition](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#1-value-proposition)](1-value-proposition)
-2. [[Micro-Optimization Strategies](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#2-micro-optimization-strategies)](2-micro-optimization-strategies)
-   - [[2.1 First Micro-Optimization](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#21-first-micro-optimization-optimizing-the-checkout-process)](#21-first-micro-optimization-optimizing-the-checkout-process)
-   - [[2.2 Second Micro-Optimization](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#22-second-micro-optimization)](#22-second-micro-optimization)
-   - [[2.3 Third Micro-Optimization](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#23-third-micro-optimization)](#23-third-micro-optimization)
-3. [[New Features Implemented](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#3-new-features-implemented)](#3-new-features-implemented)
-   - [[3.1 Comments on Products (Felipe Rueda)](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#31-comments-on-products-felipe-rueda)](#31-comments-on-products-felipe-rueda)
-   - [[3.2 Purchase and Sale History (Lina Ojeda)](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#32-purchase-and-sale-history-lina-ojeda)](#32-purchase-and-sale-history-lina-ojeda)
-   - [[3.3 Subscription Management (Andrés Galvis)](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#33-subscription-management-andr%C3%A9s-galvis)](#33-subscription-management-andrés-galvis)
-4. [[Views Implemented](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#4-views-implemented)](#4-views-implemented)
-5. [[Business Questions](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#5-business-questions)](#5-business-questions)
-6. [[Functionalities and Design Details](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#6-functionalities-and-design-details)](#6-functionalities-and-design-details)
-   - [[6.1 Features Delivered](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#61-features-delivered)](#61-features-delivered)
-   - [[6.2 Business Questions](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#62-business-questions)](#62-business-questions)
-   - [[6.3 Eventual Connectivity Strategies](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#63-eventual-connectivity-strategies)](#63-eventual-connectivity-strategies)
-   - [[6.4 Local Storage Strategies](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#64-local-storage-strategies)](#64-local-storage-strategies)
-   - [[6.5 Multi-Threading Strategies](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#65-multi-threading-strategies)](#65-multi-threading-strategies)
-   - [[6.6 Caching Strategies](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#66-caching-strategies)](#66-caching-strategies)
-7. [[Conclusion](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#7-conclusion)](#7-conclusion)
-8. [[Appendix](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#8-appendix)](#8-appendix)
-
----
-
 ## 1. Value Proposition
 
 Our mobile application aims to provide a seamless marketplace experience where users can buy and sell products efficiently. Based on the implemented features, business questions, proposed revenue model, and collected data, we have refined our value proposition:
