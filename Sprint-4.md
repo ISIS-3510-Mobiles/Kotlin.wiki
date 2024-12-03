@@ -190,7 +190,7 @@ We have delivered the following features, categorized by sprint:
 
 - **Sprint 4**:
 
-  - See [[Section 5](https://chatgpt.com/c/674e5bb2-b8bc-8013-9e18-75cb63b47f90#5-business-questions)](#5-business-questions).
+  - See [[Section 5](https://github.com/ISIS-3510-Mobiles/Kotlin/wiki/Sprint-4#5-business-questions)](#5-business-questions).
 
 ### 6.3 Eventual Connectivity Strategies
 
