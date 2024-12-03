@@ -104,6 +104,11 @@ This sprint, we focused on implementing new features to enhance functionality an
 
   - Added a comments section on the product detail page.
   - Implemented local storage and eventual connectivity strategies to handle offline scenarios.
+<img src="https://github.com/user-attachments/assets/ddea1d2f-f58a-4713-9486-672f15eb7478" alt="Comments View" width="300"/>
+<img src="https://github.com/user-attachments/assets/350da959-baf3-444d-b8b1-28627cb76e24" alt="Comments View 2" width="300"/>
+
+
+
 
 ### 3.2 Purchase and Sale History (Lina Ojeda)
 
@@ -192,6 +197,9 @@ We have delivered the following features, categorized by sprint:
 - **Comments Feature**:
 
   - When offline, user comments are stored locally and synchronized with Firebase when connectivity is restored.
+
+
+<img src="https://github.com/user-attachments/assets/3e5b0036-9860-4ddf-87d7-9f76cc14955f" alt="Comments View Eventual connectivity" width="300"/>
 
 - **Subscription Feature**:
 
