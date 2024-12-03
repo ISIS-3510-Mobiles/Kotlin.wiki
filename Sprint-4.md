@@ -527,8 +527,9 @@ The `HistoryAdapter` efficiently uses multithreading to fetch and display real-t
 
 This approach ensures a smooth user experience while handling intensive Firestore operations in the background.
 
+### **Multithreading in `ProductRepository`**
+
 <img width="1118" alt="Captura de pantalla 2024-12-02 a la(s) 11 44 11 p m" src="https://github.com/user-attachments/assets/f9137e2e-7128-4bfb-b311-b549d5374ab4">
-### **Multithreading Description**
 
 In this code, multithreading is implemented via a `suspend` function to handle Firestore operations asynchronously:
 
