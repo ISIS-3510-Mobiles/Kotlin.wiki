@@ -42,36 +42,55 @@ To improve the app's performance, we designed and implemented several micro-opti
 
 - **Code Snippet Before:**
 
-  ```swift
-  // Pseudocode for the initial checkout process
-  func checkout() {
-      let cartItems = getCartItems()
-      for item in cartItems {
-          processPayment(for: item)
-          updateInventory(item)
-      }
-      showConfirmation()
-  }
+  ```kotlin
+  private fun filterProductsBasedOnBattery(products: List<Product>): List<Product> {
+        if (products.isEmpty()) {
+            return emptyList()
+        }
+
+        return try {
+            val batteryManager = getApplication<Application>().getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+            val batteryLevel = batteryManager?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: 100
+            Log.d("BatteryLevel", "Current battery level: $batteryLevel")
+
+            if (batteryLevel <= 20) {
+                _isEcoFriendlyFilterApplied.value = true
+                products.filter { it.ecofriend == true }
+            } else {
+                _isEcoFriendlyFilterApplied.value = false
+                products
+            }
+        } catch (e: Exception) {
+            _isEcoFriendlyFilterApplied.value = false
+            products
+        }
+    }
   ```
 
 - We implemented multi-threading to offload network requests and computations to background threads.
 
 - **Code Snippet After:**
 
-  ```swift
-  // Optimized checkout process using DispatchQueue
-  func checkout() {
-      let cartItems = getCartItems()
-      DispatchQueue.global(qos: .userInitiated).async {
-          for item in cartItems {
-              self.processPayment(for: item)
-              self.updateInventory(item)
-          }
-          DispatchQueue.main.async {
-              self.showConfirmation()
-          }
-      }
-  }
+  ```kotlin
+  // Use Dispatchers.Default for Heavy Computational Tasks
+  private suspend fun filterProductsBasedOnBattery(products: List<Product>): List<Product> {
+        return try {
+            val batteryManager = getApplication<Application>().getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+            val batteryLevel = batteryManager?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: 100
+
+            if (batteryLevel <= 20) {
+                _isEcoFriendlyFilterApplied.value = true
+                withContext(Dispatchers.Default) { products.filter { it.ecofriend == true } }
+            } else {
+                _isEcoFriendlyFilterApplied.value = false
+                products
+            }
+        } catch (e: Exception) {
+            _isEcoFriendlyFilterApplied.value = false
+            products
+        }
+    }
+
   ```
 
 **After Optimization:**
