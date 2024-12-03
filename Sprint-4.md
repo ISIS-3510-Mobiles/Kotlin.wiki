@@ -505,6 +505,8 @@ We have delivered the following features, categorized by sprint:
 
 - Applied in the **Checkout Process** during micro-optimization to enhance performance and responsiveness.
 - Background threads handle network requests and computations, keeping the main thread free for UI interactions.
+<img width="998" alt="Captura de pantalla 2024-12-02 a la(s) 11 44 57 p m" src="https://github.com/user-attachments/assets/fa2dab2a-f6a7-4829-99bf-634e81c29893">
+<img width="1065" alt="Captura de pantalla 2024-12-02 a la(s) 11 44 48 p m" src="https://github.com/user-attachments/assets/92c1e121-c282-4fe1-aea8-3f46e64a4b06">
 
 
 ### **Multithreading in `HistoryAdapter`**
@@ -524,6 +526,22 @@ The `HistoryAdapter` efficiently uses multithreading to fetch and display real-t
    - Scales well for large datasets by performing multiple database queries efficiently.
 
 This approach ensures a smooth user experience while handling intensive Firestore operations in the background.
+
+<img width="1118" alt="Captura de pantalla 2024-12-02 a la(s) 11 44 11 p m" src="https://github.com/user-attachments/assets/f9137e2e-7128-4bfb-b311-b549d5374ab4">
+### **Multithreading Description**
+
+In this code, multithreading is implemented via a `suspend` function to handle Firestore operations asynchronously:
+
+1. **Firestore Operations with `await()`**:
+   - **`historyRef.get().await()`**: Checks if the user's sales history document exists.
+   - **`historyRef.update(...).await()`**: Updates the "ventas" field asynchronously if the document exists.
+   - **`historyRef.set(...).await()`**: Creates a new document if it doesn’t exist.
+
+2. **Purpose**:
+   - Ensures Firestore operations run in the background, avoiding UI thread blocking.
+   - Maintains a responsive app while performing real-time updates to the database.
+
+This approach guarantees smooth execution of database tasks without disrupting the user experience.
 
 ### 6.6 Caching Strategies
 
