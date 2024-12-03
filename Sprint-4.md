@@ -166,11 +166,11 @@ We have delivered the following features, categorized by sprint:
 
 - **Sprint 2**:
 
-  - *[List features from Sprint 2]*
+  - **Authentication and Profile View for user** (Felipe Rueda)
 
 - **Sprint 3**:
 
-  - *[List features from Sprint 3]*
+  - **Likes on Products** (Felipe Rueda)
 
 - **Sprint 4**:
 
@@ -182,11 +182,11 @@ We have delivered the following features, categorized by sprint:
 
 - **Sprint 2**:
 
-  - *[List business questions from Sprint 2]*
+  - **How important is the Profile View Image for users ?** (Felipe Rueda)
 
 - **Sprint 3**:
 
-  - *[List business questions from Sprint 3]*
+  - **What are the most favorites product ?** (Felipe Rueda)
 
 - **Sprint 4**:
 
