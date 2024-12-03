@@ -191,12 +191,10 @@ This sprint, we focused on implementing new features to enhance functionality an
 
   - Developed a subscription management view.
   - Implemented caching and eventual connectivity strategies to ensure subscription data is accessible even when offline.
-<img src="https://github.com/user-attachments/assets/d3b56e7b-5e9b-497e-83be-e72765f20f48" alt="WhatsApp Image 1" width="400" />
-<img src="https://github.com/user-attachments/assets/d8877aa4-ceee-476d-bcd0-7915a2f46c5e" alt="WhatsApp Image 2" width="400" />
-<img src="https://github.com/user-attachments/assets/a366db67-c113-408e-98a2-311af1ee1f4a" alt="WhatsApp Image 3" width="400" />
-<img src="https://github.com/user-attachments/assets/7d3e3a4e-1df9-4a32-b00e-db9720dd41b8" alt="WhatsApp Image 4" width="400" />
-
-
+<img src="https://github.com/user-attachments/assets/d3b56e7b-5e9b-497e-83be-e72765f20f48" alt="WhatsApp Image 1" width="300" />
+<img src="https://github.com/user-attachments/assets/d8877aa4-ceee-476d-bcd0-7915a2f46c5e" alt="WhatsApp Image 2" width="300" />
+<img src="https://github.com/user-attachments/assets/a366db67-c113-408e-98a2-311af1ee1f4a" alt="WhatsApp Image 3" width="300" />
+<img src="https://github.com/user-attachments/assets/7d3e3a4e-1df9-4a32-b00e-db9720dd41b8" alt="WhatsApp Image 4" width="300" />
 ---
 
 ## 4. Views Implemented
