@@ -190,10 +190,12 @@ We have delivered the following features, categorized by sprint:
 - **Sprint 2**:
 
   - **How important is the Profile View Image for users ?** (Felipe Rueda)
-
+  - **On which day of the week do users log the most hours in the application?** (Andrés Galvis)
 - **Sprint 3**:
 
   - **What are the most favorites product ?** (Felipe Rueda)
+  - **What types of clothing or brands have the highest resale value on our platform?** (Andrés Galvis)
+
 
 - **Sprint 4**:
 
@@ -210,14 +212,30 @@ We have delivered the following features, categorized by sprint:
 
 - **Subscription Feature**:
 
-  - Uses an online-first approach, checking Firebase for subscription status; falls back to cached data if offline.
+  - Uses an online-first approach, checking Firebase for subscription status; falls back to cached data if offline. Subscription Status is shown at the bottom of the subscription view showing what type of subscription it has. While offline the subscription can not be changed, upgraded or canceled. The user has to wait until online.
+
+<img src="https://github.com/user-attachments/assets/2f8f8a63-f6be-4ed0-9d93-c8a89cadb6ee" 
+     alt="Current Plan Display Message" 
+     width="300"/>
+<img src="https://github.com/user-attachments/assets/9a1225b8-30dc-4d3e-a42f-d231896e21ca" 
+     alt="Current Plan Message" 
+     width="300"/>
+<img src="https://github.com/user-attachments/assets/60db7d6e-c9ed-4379-949b-617f70b4075c" 
+     alt="Upgrade Plan Message" 
+     width="300"/>
+<img src="https://github.com/user-attachments/assets/95a91e35-18f1-4200-840e-ecb37d3f8870" 
+     alt="Cancel Plan Message" 
+     width="300"/>
+
+
+
+
 
 ### 6.4 Local Storage Strategies
 
 - Implemented local storage for:
 
   - **Comments**: Stores unsent comments locally until they can be uploaded.
-  - **Subscription Data**: Caches subscription information for offline access.
 
 ### 6.5 Multi-Threading Strategies
 
@@ -226,13 +244,7 @@ We have delivered the following features, categorized by sprint:
 
 ### 6.6 Caching Strategies
 
-- **Subscription Management**:
-
-  - Caches subscription levels to allow access to subscription features when offline.
-
-- **Product Data**:
-
-  - Frequently accessed product information is cached to reduce load times.
+  - **Subscription Data**: Subscription plan is cached in case there is no internet connection it is shown to the user  This way the user is aware of their current plan. And can change it willingly while online after.
 
 ---
 
