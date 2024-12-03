@@ -317,15 +317,44 @@ This sprint, we focused on implementing new features to enhance functionality an
 
 
 
-
 ### 3.2 Purchase and Sale History (Lina Ojeda)
 
-- **Description**: Users have access to a real-time view of their purchased and sold items, improving their ability to track transactions and manage their activity within the app.
+The newly implemented feature allows users to view their sales and purchase history within the app. It provides a detailed and dynamic overview of the products they have sold and purchased, with real-time updates to quantities sold or purchased. 
 
-- **Implementation Details**:
+<img width="217" alt="Captura de pantalla 2024-12-02 a la(s) 11 08 30 p m" src="https://github.com/user-attachments/assets/bf8e2a1f-66a4-411c-9762-2ffd101a3004">
+<img width="219" alt="Captura de pantalla 2024-12-02 a la(s) 11 08 36 p m" src="https://github.com/user-attachments/assets/167a153c-06f4-43a2-a233-6862f1ec68f3">
 
-  - Created separate views for purchase history and sale history.
-  - Integrated with the backend to fetch transaction data and display updates in real-time.
+
+#### **Key Features:**
+1. **Sales History View:**
+   - Displays a list of products that the user has listed for sale.
+   - Includes details such as:
+     - **Unit Price**: The price per unit of the product.
+     - **Initial Quantity**: The original quantity of the product available for sale.
+     - **Sold Quantity**: The total number of units sold so far.
+   - Users can easily track how many units of each product they have sold.
+
+2. **Purchase History View:**
+   - Displays a list of products the user has purchased.
+   - Includes details such as:
+     - **Unit Price**: The price paid per unit of the product.
+     - **Purchased Quantity**: The total number of units purchased.
+   - Helps users keep track of their acquisitions over time.
+
+3. **Toggle Feature:**
+   - A toggle switch allows users to quickly filter between **sold products** in the purchase view and **purchased products** in the sales view, making navigation intuitive and efficient.
+
+4. **Real-Time Updates:**
+   - Both views are synchronized with the backend, ensuring that any changes (such as a new sale or purchase) are reflected immediately without requiring manual refreshes.
+   - This guarantees accurate, up-to-date information at all times.
+
+#### **User Benefits:**
+- Enhanced **organization** and **transparency** in managing transactions.
+- A convenient way to monitor performance as a seller or track expenses as a buyer.
+- Seamless integration into the app, maintaining consistency with the overall user experience.
+
+This feature enhances the app's functionality and provides a vital tool for users to stay informed about their marketplace activities.
+
 
 ### 3.3 Subscription Management (Andrés Galvis)
 
