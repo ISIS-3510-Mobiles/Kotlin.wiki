@@ -546,7 +546,37 @@ This approach guarantees smooth execution of database tasks without disrupting t
 
 ### 6.6 Caching Strategies
 
-  - **Subscription Data**: Subscription plan is cached in case there is no internet connection it is shown to the user  This way the user is aware of their current plan. And can change it willingly while online after.
+1. **What We Implemented**:
+Objective: We designed and implemented a caching mechanism for subscription data to ensure that users are always aware of their current plan, even when they are offline. This feature enhances the user experience by providing consistent access to critical information and enabling users to manage their subscriptions seamlessly when online.
+
+2. **Explanation of the Implementation**:
+
+Caching Subscription Plan:
+
+The current subscription plan is stored locally using SharedPreferences.
+This caching ensures that users can access their subscription data even if the device has no active internet connection.
+Offline Fallback:
+
+When the app detects no internet connection, it retrieves the subscription plan from the cache.
+The cached subscription plan is displayed to the user with a message indicating offline access.
+
+
+3. **Dynamic Data Refresh:**:
+
+If the app detects an internet connection, it fetches the subscription data from the server.
+The data is then cached locally to update the previously stored information.
+UI Updates:
+
+The user interface dynamically reflects the cached or fetched subscription plan.
+Buttons for managing subscriptions adapt based on whether the user is subscribed to a specific plan.
+User Interaction While Offline:
+
+Users are informed that changes to subscription plans require an internet connection.
+Attempts to subscribe or cancel a plan while offline are prevented with appropriate feedback.
+
+4. **Error Handling:**:
+If there’s no cached data (e.g., for new users or cleared cache), the app notifies users that no subscription data is available offline.
+If the app fails to fetch subscription data from the server, it falls back to the cached data and notifies the user.
 
 ---
 
