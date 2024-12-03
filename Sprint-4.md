@@ -36,6 +36,9 @@ To improve the app's performance, we designed and implemented several micro-opti
 
 ![image](https://github.com/user-attachments/assets/8293290c-ac7e-4adb-a796-d53fe0fa9a4b)
 
+![image](https://github.com/user-attachments/assets/32aeea6d-4dd9-433a-aa0d-33c0daf53d0f)
+
+
 **Optimization Implementation:**
 
 - **Code Snippet Before:**
