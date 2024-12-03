@@ -233,19 +233,6 @@ We have delivered the following features, categorized by sprint:
 
 In Sprint 4, we have successfully enhanced our mobile application by implementing new features, optimizing performance, and improving user experience. The introduction of comments, transaction histories, and subscription management adds significant value to our users. Our micro-optimization efforts have led to a more responsive and efficient app. We have also gathered valuable data through our new business questions, which will guide future development.
 
----
 
-## 8. Appendix
-
-*Additional resources, references, or supporting documents can be added here.*
-
----
-
-**Notes:**
-
-- Placeholders have been left in sections where future content (such as additional micro-optimizations and details from previous sprints) will be added.
-- Screenshots, code snippets, and profiling results should be inserted where indicated to provide visual support and evidence of our implementations and optimizations.
-
----
 
 
