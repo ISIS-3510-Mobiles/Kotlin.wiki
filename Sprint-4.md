@@ -221,20 +221,65 @@ private fun createThousandSeparatorTextWatcher(editTextBinding: EditText, errorT
 1. **Enhanced Maintainability:** By using Data Binding, the code becomes more cohesive and reduces redundancy in handling views.
 2. **Scalability:** If additional views or bindings are required, they can be integrated seamlessly without disrupting the existing structure.
 3. **Readability:** The new code is cleaner and aligns with modern Android development practices, making it easier to debug and understand.
-### 2.4 Third Micro-Optimization
+---
+### 2.4 Fourth Micro-Optimization: Removal of Unused Method**
 
-- **Code Snippet Before:**
+The updated code removes the unnecessary **getProductById** method, simplifying the class and adhering to the principle of keeping only essential code.
 
+---
+
+#### **Code Snippet Before:**
 ```kotlin
+class ProductRepository {
 
-```
+    private val db = FirebaseFirestore.getInstance()
+    private val storage = FirebaseStorage.getInstance()
 
-- **Code Snippet After:**
-```kotlin
+    suspend fun getProductById(productID: Int): Product? {
+        return withContext(Dispatchers.IO) {
+            try {
+                val documents = db.collection("Products")
+                    .whereEqualTo("id", productID)
+                    .get()
+                    .await()
 
+                if (!documents.isEmpty) {
+                    val product = documents.documents[0].toObject(Product::class.java)
+                    product?.firebaseId = documents.documents[0].id
+                    product
+                } else {
+                    Log.d("ProductRepository", "Product not found with id: $productID")
+                    null
+                }
+            } catch (e: Exception) {
+                Log.e("ProductRepository", "Error fetching product", e)
+                null
+            }
+        }
+    }
+}
 ```
 
 ---
+
+#### **Code Snippet After:**
+```kotlin
+class ProductRepository {
+
+    private val db = FirebaseFirestore.getInstance()
+
+    // The getProductById method was removed to reduce unnecessary complexity.
+}
+```
+
+---
+
+### **Improvements Observed:**
+1. **Code Simplification:** The **getProductById** method is removed since it is not part of the current flow, reducing the class's size.
+2. **Focus on Relevant Logic:** By retaining only essential variables and methods, the class becomes clearer and easier to understand.
+3. **Reduced Maintenance Overhead:** Removing unused logic simplifies maintenance and minimizes the chance of future bugs.
+4. **Performance Optimization:** Eliminating unused methods can reduce runtime memory usage, especially if the method could be invoked mistakenly.
+-----
 
 ## 3. New Features Implemented
 
