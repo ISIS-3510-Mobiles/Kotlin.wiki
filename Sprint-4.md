@@ -141,18 +141,86 @@ private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Do
 
 ```
 
-### 2.3 Third Micro-Optimization
+### 2.3 Third Micro-Optimization: Using Data Binding
+
+The images show a transition from directly referencing `EditText` and `TextView` objects to using their `Binding` counterparts. This approach simplifies the handling of views by leveraging Data Binding for cleaner and more maintainable code.
 
 - **Code Snippet Before:**
-
 ```kotlin
+private fun createThousandSeparatorTextWatcher(editText: EditText, errorTextView: TextView): TextWatcher {
+    return object : TextWatcher {
+        private var currentText = ""
 
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+        override fun afterTextChanged(s: Editable?) {
+            if (s.toString() != currentText) {
+                editText.removeTextChangedListener(this)
+
+                val cleanText = s.toString().replace(".", "").replace(",", "")
+                if (cleanText.length > 7) {
+                    editText.setText(currentText)
+                    editText.setSelection(currentText.length)
+                } else {
+                    if (cleanText.isNotEmpty()) {
+                        val formatted = formatToThousandSeparator(cleanText.toDouble())
+                        currentText = formatted
+
+                        editText.setText(formatted)
+                        editText.setSelection(formatted.length)
+
+                        validatePrice(editText, errorTextView)
+                    }
+                }
+                editText.addTextChangedListener(this)
+            }
+        }
+    }
+}
 ```
 
 - **Code Snippet After:**
 ```kotlin
+private fun createThousandSeparatorTextWatcher(editTextBinding: EditText, errorTextViewBinding: TextView): TextWatcher {
+    return object : TextWatcher {
+        private var currentText = ""
 
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+        override fun afterTextChanged(s: Editable?) {
+            if (s.toString() != currentText) {
+                editTextBinding.removeTextChangedListener(this)
+
+                val cleanText = s.toString().replace(".", "").replace(",", "")
+                if (cleanText.length > 7) {
+                    editTextBinding.setText(currentText)
+                    editTextBinding.setSelection(currentText.length)
+                } else {
+                    if (cleanText.isNotEmpty()) {
+                        val formatted = formatToThousandSeparator(cleanText.toDouble())
+                        currentText = formatted
+
+                        editTextBinding.setText(formatted)
+                        editTextBinding.setSelection(formatted.length)
+
+                        validatePrice(editTextBinding, errorTextViewBinding)
+                    }
+                }
+                editTextBinding.addTextChangedListener(this)
+            }
+        }
+    }
+}
 ```
+
+### Improvements Observed:
+1. **Enhanced Maintainability:** By using Data Binding, the code becomes more cohesive and reduces redundancy in handling views.
+2. **Scalability:** If additional views or bindings are required, they can be integrated seamlessly without disrupting the existing structure.
+3. **Readability:** The new code is cleaner and aligns with modern Android development practices, making it easier to debug and understand.
 ### 2.4 Third Micro-Optimization
 
 - **Code Snippet Before:**
