@@ -127,6 +127,11 @@ This sprint, we focused on implementing new features to enhance functionality an
 
   - Developed a subscription management view.
   - Implemented caching and eventual connectivity strategies to ensure subscription data is accessible even when offline.
+![WhatsApp Image 2024-12-02 at 9 08 57 PM](https://github.com/user-attachments/assets/d3b56e7b-5e9b-497e-83be-e72765f20f48)
+![WhatsApp Image 2024-12-02 at 9 08 57 PM (1)](https://github.com/user-attachments/assets/d8877aa4-ceee-476d-bcd0-7915a2f46c5e)
+![WhatsApp Image 2024-12-02 at 9 08 56 PM](https://github.com/user-attachments/assets/a366db67-c113-408e-98a2-311af1ee1f4a)
+![WhatsApp Image 2024-12-02 at 9 08 56 PM (1)](https://github.com/user-attachments/assets/7d3e3a4e-1df9-4a32-b00e-db9720dd41b8)
+
 
 ---
 
@@ -167,10 +172,12 @@ We have delivered the following features, categorized by sprint:
 - **Sprint 2**:
 
   - **Authentication and Profile View for user** (Felipe Rueda)
+  - **Product Listing Based on Location** (Andrés Galvis)
 
 - **Sprint 3**:
 
   - **Likes on Products** (Felipe Rueda)
+  - **Saved preferences on proximity filter** (Andrés Galvis)
 
 - **Sprint 4**:
 
