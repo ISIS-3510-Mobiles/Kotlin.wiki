@@ -290,7 +290,7 @@ class ProductRepository {
 
 }
 
-
+...
 ---
 
 ### **Improvements Observed:**
@@ -299,7 +299,7 @@ class ProductRepository {
 3. **Reduced Maintenance Overhead:** Removing unused logic simplifies maintenance and minimizes the chance of future bugs.
 4. **Performance Optimization:** Eliminating unused methods can reduce runtime memory usage, especially if the method could be invoked mistakenly.
 -----
-
+...
 ## 3. New Features Implemented
 
 This sprint, we focused on implementing new features to enhance functionality and meet user needs.
