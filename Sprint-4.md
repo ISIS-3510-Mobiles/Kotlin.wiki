@@ -408,11 +408,14 @@ We have delivered the following features, categorized by sprint:
 
   - **Authentication and Profile View for user** (Felipe Rueda)
   - **Product Listing Based on Location** (Andrés Galvis)
+  - **Implementation of the purchase form, Firebase notifications for promotions, and cart abandonment notifications with items in the cart.** (Lina Ojeda)
+
 
 - **Sprint 3**:
 
   - **Likes on Products** (Felipe Rueda)
   - **Saved preferences on proximity filter** (Andrés Galvis)
+  - **Enable users to list a product for sale.** (Lina Ojeda)
 
 - **Sprint 4**:
 
