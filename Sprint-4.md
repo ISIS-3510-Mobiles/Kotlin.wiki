@@ -103,6 +103,7 @@ To improve the app's performance, we designed and implemented several micro-opti
 
 If product proximity is calculated frequently, implement a cache to store the results and avoid recalculating distances for the same pairs of coordinates.
 
+- **Code Snippet Before:**
 ```kotlin
 private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         Log.d("DistanceCalc", "Calculating distance: From ($lat1, $lon1) to ($lat2, $lon2)")
@@ -117,6 +118,9 @@ private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Do
         return earthRadius * c
     }
 ```
+
+- **Code Snippet After:**
+```kotlin
 private val distanceCache = mutableMapOf<Pair<String, String>, Double>()
 
 private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
@@ -135,16 +139,17 @@ private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Do
     }
 }
 
-```kotlin
-
 ```
 
 ### 2.3 Third Micro-Optimization
 
+- **Code Snippet Before:**
+
 ```kotlin
 
 ```
 
+- **Code Snippet After:**
 ```kotlin
 
 ```
