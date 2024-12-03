@@ -496,6 +496,25 @@ We have delivered the following features, categorized by sprint:
 - Applied in the **Checkout Process** during micro-optimization to enhance performance and responsiveness.
 - Background threads handle network requests and computations, keeping the main thread free for UI interactions.
 
+
+### **Multithreading in `HistoryAdapter`**
+
+The `HistoryAdapter` efficiently uses multithreading to fetch and display real-time sales data without blocking the UI.
+
+1. **Background Data Fetching:**
+   - `CoroutineScope(Dispatchers.IO)` is used to perform Firestore queries in the background, preventing UI freezes.
+   - The `fetchSoldQuantity` function calculates the sold quantity by subtracting the remaining stock from the initial quantity.
+
+2. **Safe UI Updates:**
+   - The `post` method updates the `TextView` on the main thread after the sold quantity is fetched, ensuring compliance with Android's threading model.
+
+3. **Benefits:**
+   - Keeps the UI responsive while handling real-time updates.
+   - Dynamically displays accurate sales data for each product.
+   - Scales well for large datasets by performing multiple database queries efficiently.
+
+This approach ensures a smooth user experience while handling intensive Firestore operations in the background.
+
 ### 6.6 Caching Strategies
 
   - **Subscription Data**: Subscription plan is cached in case there is no internet connection it is shown to the user  This way the user is aware of their current plan. And can change it willingly while online after.
