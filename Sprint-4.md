@@ -22,21 +22,19 @@ Our mobile application aims to provide a seamless marketplace experience where u
 
 To improve the app's performance, we designed and implemented several micro-optimization strategies. We evaluated the performance using profiling tools before and after the optimizations to measure effectiveness.
 
-![image](https://github.com/user-attachments/assets/cda34e92-9e9e-4878-8455-10f3f04e93f6)
 
-![image](https://github.com/user-attachments/assets/c19f601e-8406-48cf-aec1-fbb0ef1fcb90)
-
-![image](https://github.com/user-attachments/assets/8293290c-ac7e-4adb-a796-d53fe0fa9a4b)
 
 ### 2.1 First Micro-Optimization: Optimizing the Checkout Process
 
 **Before Optimization:**
 
-- The checkout process involved multiple network requests and heavy computations on the main thread, causing delays and unresponsiveness.
-
 - **Profiling Results Before Optimization:**
 
-  *[Placeholder for profiling tool screenshots and performance metrics]*
+![image](https://github.com/user-attachments/assets/cda34e92-9e9e-4878-8455-10f3f04e93f6)
+
+![image](https://github.com/user-attachments/assets/c19f601e-8406-48cf-aec1-fbb0ef1fcb90)
+
+![image](https://github.com/user-attachments/assets/8293290c-ac7e-4adb-a796-d53fe0fa9a4b)
 
 **Optimization Implementation:**
 
