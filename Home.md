@@ -1,4 +1,4 @@
-Welcome to the Flutter wiki!
+Welcome to the Kotlin wiki!
 
 ## [Sprint 2 - Kotlin](https://github.com/ISIS-3510-Mobiles/Kotlin/wiki/Sprint-2)
 
